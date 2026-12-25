@@ -1,0 +1,1056 @@
+{
+  "labels": {
+    "def:A": [
+      "4.1",
+      "8",
+      "section*.65"
+    ],
+    "def:AQ": [
+      "2.2",
+      "4",
+      "section*.41"
+    ],
+    "def:Atwo": [
+      "5.2",
+      "9",
+      "section*.80"
+    ],
+    "def:Ax": [
+      "4.2",
+      "8",
+      "section*.62"
+    ],
+    "def:Cdec": [
+      "1.3",
+      "2",
+      "section*.32"
+    ],
+    "def:Cov": [
+      "7",
+      "12",
+      "section*.96"
+    ],
+    "def:Cr": [
+      "5.1",
+      "9",
+      "section*.70"
+    ],
+    "def:D": [
+      "4.1",
+      "8",
+      "section*.59"
+    ],
+    "def:EE": [
+      "1.1",
+      "2",
+      "section*.23"
+    ],
+    "def:Ek": [
+      "2.2",
+      "4",
+      "section*.40"
+    ],
+    "def:F": [
+      "5.1",
+      "9",
+      "section*.73"
+    ],
+    "def:Fr": [
+      "5.1",
+      "9",
+      "section*.71"
+    ],
+    "def:G": [
+      "4.2",
+      "8",
+      "section*.63"
+    ],
+    "def:Gamma": [
+      "1.2",
+      "2",
+      "section*.15"
+    ],
+    "def:Gfun": [
+      "1.2",
+      "2",
+      "section*.29"
+    ],
+    "def:Gtwo": [
+      "8",
+      "13",
+      "section*.99"
+    ],
+    "def:H": [
+      "1.2",
+      "2",
+      "section*.17"
+    ],
+    "def:Hbeta": [
+      "2.3",
+      "4",
+      "section*.42"
+    ],
+    "def:Hs": [
+      "1.2",
+      "2",
+      "section*.18"
+    ],
+    "def:J": [
+      "4.2",
+      "8",
+      "section*.64"
+    ],
+    "def:K": [
+      "2.2",
+      "4",
+      "section*.39"
+    ],
+    "def:Ktwo": [
+      "6",
+      "12",
+      "section*.91"
+    ],
+    "def:L": [
+      "7",
+      "12",
+      "section*.95"
+    ],
+    "def:Lambda": [
+      "1.3",
+      "2",
+      "section*.26"
+    ],
+    "def:Lone": [
+      "6",
+      "12",
+      "section*.92"
+    ],
+    "def:M": [
+      "3",
+      "5",
+      "section*.50"
+    ],
+    "def:Mmart": [
+      "2.3",
+      "5",
+      "section*.46"
+    ],
+    "def:Mr": [
+      "3",
+      "5",
+      "section*.51"
+    ],
+    "def:N": [
+      "1.2",
+      "1",
+      "section*.10"
+    ],
+    "def:O": [
+      "1.1",
+      "1",
+      "section*.6"
+    ],
+    "def:Or": [
+      "1.2",
+      "1",
+      "section*.12"
+    ],
+    "def:PP": [
+      "3",
+      "5",
+      "section*.49"
+    ],
+    "def:Phi": [
+      "4.2",
+      "8",
+      "section*.67"
+    ],
+    "def:Psi": [
+      "5.1",
+      "9",
+      "section*.78"
+    ],
+    "def:Qt": [
+      "5.1",
+      "9",
+      "section*.79"
+    ],
+    "def:R": [
+      "5.1",
+      "9",
+      "section*.72"
+    ],
+    "def:Sj": [
+      "3.1",
+      "6",
+      "section*.56"
+    ],
+    "def:T": [
+      "4.1",
+      "8",
+      "section*.60"
+    ],
+    "def:Tfix": [
+      "3",
+      "5",
+      "section*.52"
+    ],
+    "def:Tn": [
+      "1.2",
+      "2",
+      "section*.19"
+    ],
+    "def:U": [
+      "1.1",
+      "1",
+      "section*.5"
+    ],
+    "def:Ucirc": [
+      "1.1",
+      "1",
+      "section*.7"
+    ],
+    "def:V": [
+      "4.1",
+      "8",
+      "section*.61"
+    ],
+    "def:Var": [
+      "1.4",
+      "3",
+      "section*.36"
+    ],
+    "def:W": [
+      "1.3",
+      "2",
+      "section*.27"
+    ],
+    "def:Xv": [
+      "3",
+      "5",
+      "section*.54"
+    ],
+    "def:Yfl": [
+      "2.3",
+      "5",
+      "section*.44"
+    ],
+    "def:Z": [
+      "1.4",
+      "3",
+      "section*.34"
+    ],
+    "def:cG": [
+      "2.2",
+      "4",
+      "section*.38"
+    ],
+    "def:cP": [
+      "1.1",
+      "1",
+      "section*.8"
+    ],
+    "def:cS": [
+      "1.4",
+      "3",
+      "section*.35"
+    ],
+    "def:cT": [
+      "1.2",
+      "1",
+      "section*.11"
+    ],
+    "def:cTr": [
+      "1.2",
+      "2",
+      "section*.16"
+    ],
+    "def:chi": [
+      "6",
+      "11",
+      "section*.83"
+    ],
+    "def:chid": [
+      "6",
+      "11",
+      "section*.84"
+    ],
+    "def:chiv": [
+      "6",
+      "11",
+      "section*.90"
+    ],
+    "def:conv": [
+      "6",
+      "11",
+      "section*.86"
+    ],
+    "def:czero": [
+      "8",
+      "13",
+      "section*.97"
+    ],
+    "def:d": [
+      "6",
+      "11",
+      "section*.87"
+    ],
+    "def:dBL": [
+      "1.2",
+      "2",
+      "section*.20"
+    ],
+    "def:ds": [
+      "7",
+      "12",
+      "section*.94"
+    ],
+    "def:dv": [
+      "6",
+      "11",
+      "section*.89"
+    ],
+    "def:dzero": [
+      "8",
+      "13",
+      "section*.98"
+    ],
+    "def:e": [
+      "1.1",
+      "1",
+      "section*.4"
+    ],
+    "def:etaS": [
+      "1.3",
+      "2",
+      "section*.33"
+    ],
+    "def:fg": [
+      "5.2",
+      "9",
+      "section*.77"
+    ],
+    "def:gamma": [
+      "4.1",
+      "8",
+      "section*.66"
+    ],
+    "def:h": [
+      "5.2",
+      "10",
+      "section*.82"
+    ],
+    "def:hatnu": [
+      "1.3",
+      "2",
+      "section*.31"
+    ],
+    "def:iota": [
+      "2.3",
+      "5",
+      "section*.45"
+    ],
+    "def:kappa": [
+      "2.3",
+      "4",
+      "section*.43"
+    ],
+    "def:l": [
+      "5.2",
+      "10",
+      "section*.81"
+    ],
+    "def:me": [
+      "3",
+      "6",
+      "section*.55"
+    ],
+    "def:mone": [
+      "3.1",
+      "7",
+      "section*.58"
+    ],
+    "def:ms": [
+      "7",
+      "12",
+      "section*.93"
+    ],
+    "def:mu": [
+      "1.1",
+      "1",
+      "section*.9"
+    ],
+    "def:n": [
+      "1.1",
+      "1",
+      "section*.2"
+    ],
+    "def:nu": [
+      "1.1",
+      "2",
+      "section*.22"
+    ],
+    "def:nub": [
+      "5.1",
+      "9",
+      "section*.69"
+    ],
+    "def:nur": [
+      "1.2",
+      "2",
+      "section*.14"
+    ],
+    "def:phi": [
+      "3",
+      "5",
+      "section*.53"
+    ],
+    "def:pi": [
+      "1.2",
+      "2",
+      "section*.13"
+    ],
+    "def:psi": [
+      "1.2",
+      "2",
+      "section*.21"
+    ],
+    "def:qp": [
+      "5.2",
+      "9",
+      "section*.76"
+    ],
+    "def:rho": [
+      "1.2",
+      "2",
+      "section*.28"
+    ],
+    "def:rhoj": [
+      "3.1",
+      "6",
+      "section*.57"
+    ],
+    "def:rn": [
+      "2.1",
+      "3",
+      "section*.37"
+    ],
+    "def:sb": [
+      "1.1",
+      "2",
+      "section*.25"
+    ],
+    "def:sigma": [
+      "1.1",
+      "1",
+      "section*.1"
+    ],
+    "def:tF": [
+      "5.1",
+      "9",
+      "section*.74"
+    ],
+    "def:tK": [
+      "3",
+      "5",
+      "section*.48"
+    ],
+    "def:taui": [
+      "4.2",
+      "8",
+      "section*.68"
+    ],
+    "def:tb": [
+      "1.1",
+      "2",
+      "section*.24"
+    ],
+    "def:theta": [
+      "5.1",
+      "9",
+      "section*.75"
+    ],
+    "def:tlc": [
+      "1.2",
+      "2",
+      "section*.30"
+    ],
+    "def:varpi": [
+      "6",
+      "11",
+      "section*.88"
+    ],
+    "def:weight": [
+      "1.1",
+      "1",
+      "section*.3"
+    ],
+    "def:xi": [
+      "6",
+      "11",
+      "section*.85"
+    ],
+    "def:yfl": [
+      "2.3",
+      "5",
+      "section*.47"
+    ],
+    "sec:cone": [
+      "3.1",
+      "6",
+      "subsection.3.1"
+    ],
+    "sec:dens": [
+      "6",
+      "11",
+      "section.6"
+    ],
+    "sec:intro": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "sec:limit": [
+      "3",
+      "5",
+      "section.3"
+    ],
+    "sec:open": [
+      "8",
+      "13",
+      "section.8"
+    ],
+    "sec:profiles": [
+      "7",
+      "12",
+      "section.7"
+    ],
+    "sec:tree": [
+      "2",
+      "3",
+      "section.2"
+    ],
+    "sec:two": [
+      "5",
+      "9",
+      "section.5"
+    ],
+    "sec:var": [
+      "4",
+      "8",
+      "section.4"
+    ]
+  },
+  "pdf": "f05712b55894b7325d69164f8584ae860c6e7368cf32dd6fb87e0a271b59f8a9",
+  "review": {
+    "items": {
+      "64:I@sec:dens": {
+        "reason": "a set or interval, fixed inside one argument only",
+        "row": 0
+      },
+      "64:S@sec:dens": {
+        "reason": "nonempty set of individuals, one proof only",
+        "row": 0
+      },
+      "64:\\delta@sec:dens": {
+        "reason": "small window width e to the minus y, one lemma only",
+        "row": 0
+      },
+      "64:m@sec:dens": {
+        "reason": "integral of the density over a half line, one lemma only",
+        "row": 0
+      },
+      "70:B": {
+        "reason": "large constant in the hitting time step only",
+        "row": 0
+      },
+      "70:C_\\eta": {
+        "reason": "constant of one lemma depending on the exponent",
+        "row": 0
+      },
+      "70:D": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 60
+      },
+      "70:E_i": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 57
+      },
+      "70:F_{11}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 72
+      },
+      "70:G_L": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 63
+      },
+      "70:G_R": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 63
+      },
+      "70:G_i^2": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 63
+      },
+      "70:H_1": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 45
+      },
+      "70:H_{\\kappa/a}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 45
+      },
+      "70:I_1": {
+        "reason": "intervals used in one support argument only",
+        "row": 0
+      },
+      "70:I_2": {
+        "reason": "intervals used in one support argument only",
+        "row": 0
+      },
+      "70:L^2": {
+        "reason": "standard space of square integrable functions",
+        "row": 0
+      },
+      "70:L_1^\\mathsfT": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 89
+      },
+      "70:L_2^\\mathsfT": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 89
+      },
+      "70:L_i": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 89
+      },
+      "70:M^2": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 52
+      },
+      "70:O_1": {
+        "reason": "rotation in SO(3) from a one qubit gate, one argument",
+        "row": 0
+      },
+      "70:O_2": {
+        "reason": "rotation in SO(3) from a one qubit gate, one argument",
+        "row": 0
+      },
+      "70:O_i": {
+        "reason": "rotation in SO(3) from a one qubit gate, one argument",
+        "row": 0
+      },
+      "70:R'": {
+        "reason": "a fixed matrix measure used in one argument only",
+        "row": 0
+      },
+      "70:R_1": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 73
+      },
+      "70:R_2": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 73
+      },
+      "70:R_v": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 73
+      },
+      "70:R_{v1}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 73
+      },
+      "70:R_{v2}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 73
+      },
+      "70:T_{\\omega'}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 61
+      },
+      "70:U_1": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 5
+      },
+      "70:U_2": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 5
+      },
+      "70:V^{-1}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 62
+      },
+      "70:W^a": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 30
+      },
+      "70:W^{aj}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 30
+      },
+      "70:X_T": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 54
+      },
+      "70:X_r": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 54
+      },
+      "70:\\Delta": {
+        "reason": "difference of two solutions, fluid estimate proof only",
+        "row": 0
+      },
+      "70:\\EE_U": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 25
+      },
+      "70:\\Gamma_{\\tildeK_t}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 18
+      },
+      "70:\\beta": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 33
+      },
+      "70:\\chi_1": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 82
+      },
+      "70:\\chi_2": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 82
+      },
+      "70:\\delta_{x_1x_2}": {
+        "reason": "standard Kronecker delta of two indices",
+        "row": 0
+      },
+      "70:\\delta_{x_3x_4}": {
+        "reason": "standard Kronecker delta of two indices",
+        "row": 0
+      },
+      "70:\\lambda": {
+        "reason": "positive Laplace parameter, one proof only",
+        "row": 0
+      },
+      "70:\\lambda_\\alpha": {
+        "reason": "eigenvalues of the diagonalised matrix, one proof",
+        "row": 0
+      },
+      "70:\\lambda_\\alpha^2": {
+        "reason": "squared eigenvalue in the same proof",
+        "row": 0
+      },
+      "70:\\lambda_\\beta": {
+        "reason": "eigenvalues of the diagonalised matrix, one proof",
+        "row": 0
+      },
+      "70:\\mathbbC^2": {
+        "reason": "standard two dimensional complex space of one qubit",
+        "row": 0
+      },
+      "70:\\mathbbR^3": {
+        "reason": "standard real space of dimension three",
+        "row": 0
+      },
+      "70:\\mathcalE": {
+        "reason": "forcing term in the fluid estimate proof only",
+        "row": 0
+      },
+      "70:\\mathcalM_r": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 49
+      },
+      "70:\\mathcalM_v": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 49
+      },
+      "70:\\nu_0": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 16
+      },
+      "70:\\omega'": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 61
+      },
+      "70:\\operatorname{Re}": {
+        "reason": "standard real part of a complex number",
+        "row": 0
+      },
+      "70:\\operatorname{supp}": {
+        "reason": "standard support of a measure or a function",
+        "row": 0
+      },
+      "70:\\phi_r": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 53
+      },
+      "70:\\sigma": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 1
+      },
+      "70:\\sigma_\\alpha": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 1
+      },
+      "70:\\sigma_x": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 1
+      },
+      "70:\\sigma_y": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 1
+      },
+      "70:\\sigma_{x_1}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 1
+      },
+      "70:\\tildeF^{(1)}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 74
+      },
+      "70:\\tildeF^{(2)}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 74
+      },
+      "70:\\varepsilon": {
+        "reason": "small positive number fixed inside one argument",
+        "row": 0
+      },
+      "70:\\xi_L^\\mathsfT": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 84
+      },
+      "70:\\zeta": {
+        "reason": "damping coefficient in the fluid estimate proof only",
+        "row": 0
+      },
+      "70:b^\\mathsfT": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 69
+      },
+      "70:c_P^2": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 8
+      },
+      "70:c_{\\alpha\\beta}": {
+        "reason": "coefficients of a quadratic form, one proof",
+        "row": 0
+      },
+      "70:d_t": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 91
+      },
+      "70:e^s": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 20
+      },
+      "70:e^{-6r/7}": {
+        "reason": "standard exponential decay factor in an error bound",
+        "row": 0
+      },
+      "70:e^{-S_j}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 57
+      },
+      "70:e^{-\\theta}": {
+        "reason": "standard density of the exponential first split time",
+        "row": 0
+      },
+      "70:e^{-a(r'-r)}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 15
+      },
+      "70:e^{-a\\theta}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 15
+      },
+      "70:e^{-ar/2}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 15
+      },
+      "70:e^{-ar}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 15
+      },
+      "70:e^{-at}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 15
+      },
+      "70:e^{-av}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 15
+      },
+      "70:e^{-r_n}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 40
+      },
+      "70:e^{-r}": {
+        "reason": "standard exponential factor in the Yule amplitude",
+        "row": 0
+      },
+      "70:e^{-x}": {
+        "reason": "standard exponential function, density of the Exp(1) law",
+        "row": 0
+      },
+      "70:e^{-zx}": {
+        "reason": "standard exponential kernel of a Laplace transform",
+        "row": 0
+      },
+      "70:e^{0.8t}": {
+        "reason": "standard exponential lower bound for a population",
+        "row": 0
+      },
+      "70:e^{2a(T-v)}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 15
+      },
+      "70:e^{2s}": {
+        "reason": "standard exponential of the time shift in a bound",
+        "row": 0
+      },
+      "70:e^{a(T-v)}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 15
+      },
+      "70:e^{aS_v}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 15
+      },
+      "70:e^{a\\theta_v}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 15
+      },
+      "70:e^{ar}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 15
+      },
+      "70:e^{at}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 15
+      },
+      "70:e^{av}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 15
+      },
+      "70:e^{s-ar}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 15
+      },
+      "70:e_\\alpha": {
+        "reason": "standard basis vector of three dimensional space",
+        "row": 0
+      },
+      "70:e_\\beta": {
+        "reason": "standard basis vector of three dimensional space",
+        "row": 0
+      },
+      "70:i": {
+        "reason": "index of an individual or of a term, local use",
+        "row": 0
+      },
+      "70:j": {
+        "reason": "index of a moment or of a split, local use",
+        "row": 0
+      },
+      "70:j^{-a}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 57
+      },
+      "70:k_1": {
+        "reason": "rank of the first child density, one argument only",
+        "row": 0
+      },
+      "70:k_2": {
+        "reason": "rank of the second child density, one argument only",
+        "row": 0
+      },
+      "70:l_1": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 81
+      },
+      "70:l_2": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 81
+      },
+      "70:n^2": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 2
+      },
+      "70:o": {
+        "reason": "standard little order symbol in a limit statement",
+        "row": 0
+      },
+      "70:p^2": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 77
+      },
+      "70:p_r": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 77
+      },
+      "70:q'": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 77
+      },
+      "70:q^2": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 77
+      },
+      "70:q_r": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 77
+      },
+      "70:r'": {
+        "reason": "later age in the identification step only",
+        "row": 0
+      },
+      "70:u^2": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 34
+      },
+      "70:u^{-2}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 34
+      },
+      "70:u^{10/7}": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 34
+      },
+      "70:w": {
+        "reason": "indexed, powered or shifted form of the symbol in that row",
+        "row": 77
+      },
+      "70:x^j": {
+        "reason": "j-th power of the integration variable in a moment",
+        "row": 0
+      },
+      "70:x_0": {
+        "reason": "shift in the translation estimate of one lemma",
+        "row": 0
+      },
+      "70:x_1": {
+        "reason": "tensor index from zero to three in one proof",
+        "row": 0
+      },
+      "70:x_2": {
+        "reason": "tensor index from zero to three in one proof",
+        "row": 0
+      },
+      "70:x_3": {
+        "reason": "tensor index from zero to three in one proof",
+        "row": 0
+      },
+      "70:x_4": {
+        "reason": "tensor index from zero to three in one proof",
+        "row": 0
+      },
+      "70:x_i": {
+        "reason": "points in the supports of fresh traces, one proof",
+        "row": 0
+      }
+    },
+    "source": "06151ad6653b06b91354e5a8519027ba8384e68e86880fa697661d31416c3f5a"
+  },
+  "source": "06151ad6653b06b91354e5a8519027ba8384e68e86880fa697661d31416c3f5a",
+  "version": "1.0"
+}

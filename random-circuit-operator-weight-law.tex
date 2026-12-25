@@ -1,0 +1,922 @@
+\pdfgentounicode=1
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\DisableLigatures[f]{encoding=*,family=*}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{placeins}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.8}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The operator weight law of a single random circuit},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cG}{\mathcal G}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2.5em}
+\pagestyle{plain}
+\makeatletter
+\def\section{\@startsection{section}{1}\z@{.7\linespacing\@plus\linespacing}{.5\linespacing}{\normalfont\large\bfseries\centering}}
+\def\@settitle{\begin{center}\baselineskip14\p@\relax\normalfont\Large\bfseries\@title\end{center}}
+\makeatother
+\begin{document}
+\title[Operator weight in a single random circuit]{The operator weight law of a single random circuit}
+\author{Yitzchak Shmalo}
+\thanks{\emph{Email address:} \texttt{yspennstate@gmail.com}}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew
+University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\subjclass[2020]{60J80, 60G57, 81P45, 82C10}
+\keywords{random quantum circuits, operator spreading, operator weight, Yule process, random measure, scrambling}
+\begin{abstract}
+A Pauli operator evolves under an all-to-all circuit of Haar random two-qubit gates on $n$ qubits. We study the
+distribution of its squared Pauli coefficients over string weight at the times $\frac53(\log n+s)$, when the weight becomes
+macroscopic. Averaged over circuits it converges to the image of an exponential variable under $z\mapsto H(e^sz)$, where
+$H(z)=z/(1+4z/3)$. For a single circuit the limit is random: the exponential law is replaced by a random probability measure
+$\nu$ with that mean, uniformly in $s$. The measure $\nu$ is a dilation by $W^{3/5}$, where $W$ is the amplitude of the light
+cone, of a random measure independent of $W$. Almost surely it has a continuous positive density on $(0,\infty)$, the mean
+squared modulus of its Fourier transform decays like $|u|^{-10/7}$, and the variance of a weight drawn from the operator
+splits into explicit shares.
+\end{abstract}
+\date{25 December 2026}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+We prove that in one all-to-all Haar random circuit the weight distribution of an evolved Pauli operator converges to a
+random limit, throughout the times at which the weight is macroscopic, and we compute how much of its spread is due to the
+gate schedule and how much to the gates.
+
+\subsection{The circuit}
+Let \leavevmode\phantomsection\label{def:sigma}$\sigma_0$ be the identity and $\sigma_1,\sigma_2,\sigma_3$ the Pauli matrices, and let \leavevmode\phantomsection\label{def:n}$n\ge2$.
+A Pauli string $P=\sigma_{x_1}\otimes\dots\otimes\sigma_{x_n}$ on $n$ qubits has weight \leavevmode\phantomsection\label{def:weight}$|P|=\#\{i:x_i\ne0\}$.
+Each of the $\binom n2$ pairs of qubits carries a Poisson clock of rate $1/(n-1)$, so that there are $n/2$ gates in unit
+time on average. When the clock of a pair \leavevmode\phantomsection\label{def:e}$e$ rings, an independent Haar unitary \leavevmode\phantomsection\label{def:U}$U\in U(4)$ is applied to that pair,
+$O\mapsto U_eOU_e^\dagger$. The process starts at\leavevmode\phantomsection\label{def:O} $O(0)=\sigma_3\otimes1\otimes\dots\otimes1$. For each fixed $t$ the
+operator $O(t)$ has the law of the Heisenberg evolution $\mathsf U(t)^\dagger O(0)\mathsf U(t)$ by the circuit \leavevmode\phantomsection\label{def:Ucirc}$\mathsf U(t)$, because Haar
+measure is invariant and a Poisson process keeps its law when time is reversed. Write\leavevmode\phantomsection\label{def:cP}
+$c_P(t)=2^{-n}\tr(PO(t))$. These numbers are real and $\sum_Pc_P(t)^2=1$, so
+\leavevmode\phantomsection\label{def:mu}\[
+\mu_n(t)=\sum_Pc_P(t)^2\,\delta_{|P|/n}
+\]
+is a probability measure on $(0,1]$: the law of the weight fraction of a string drawn with probability
+$c_P(t)^2$. It is the basic measure of how far the operator has spread
+\cite{NahumVijayHaah,ZhouChen,BrownFawzi}.
+
+\subsection{The tree}
+Near the start a gate that touches the operator almost always brings in a new qubit, and the circuit looks like a tree.
+Let \leavevmode\phantomsection\label{def:N}$N(r)$ be a Yule process: there is one individual at age $0$, and every individual splits into two at rate
+$1$. A \emph{marked tree} \leavevmode\phantomsection\label{def:cT}$\cT$ is this genealogy with an independent Haar unitary of $U(4)$ at every split. It
+carries an operator \leavevmode\phantomsection\label{def:Or}$O_r$ on one qubit per individual alive at age $r$: $O_0=\sigma_3$, and when an individual
+splits, a qubit in the state $\sigma_0$ is added for the newborn and the gate is applied to the pair formed by the parent
+and the newborn. Let \leavevmode\phantomsection\label{def:pi}$\pi_r(k)$ be the sum of the squared Pauli coefficients of $O_r$ over strings of weight
+$k$, and put
+\leavevmode\phantomsection\label{def:nur}\begin{equation}\label{eq:nur}
+a=\tfrac35,\qquad \nu_r=\sum_{k\ge1}\pi_r(k)\,\mathrm{Law}\bigl(e^{-ar}\Gamma_k\bigr),
+\end{equation}
+where \leavevmode\phantomsection\label{def:Gamma}$\Gamma_k$ has the Gamma$(k,1)$ law. We write \leavevmode\phantomsection\label{def:cTr}$\cT_r$ for the
+$\sigma$-field of the marked tree up to age $r$, and \leavevmode\phantomsection\label{def:H}$H(z)=z/(1+4z/3)$, \leavevmode\phantomsection\label{def:Hs}$H_s(x)=H(e^sx)$,
+\leavevmode\phantomsection\label{def:Tn}$T_n(s)=(\log n+s)/a$. Let \leavevmode\phantomsection\label{def:dBL}$d_{\rm BL}$ be the bounded Lipschitz distance between probability
+measures on $[0,1]$, the supremum of $|\int\psi\,d\mu-\int\psi\,d\mu'|$ over functions \leavevmode\phantomsection\label{def:psi}$\psi$ with $|\psi|\le1$ and
+Lipschitz constant at most $1$.
+
+\subsection{Results}
+\begin{theorem}[the limit law]\label{thm:limit}
+Almost surely the measures $\nu_r$ converge weakly, as $r\to\infty$, to a random probability measure \leavevmode\phantomsection\label{def:nu}$\nu$ on
+$(0,\infty)$ with \leavevmode\phantomsection\label{def:EE}$\EE[\nu(\cdot)\mid\cT_r]=\nu_r$ and $\EE\,\nu(dx)=e^{-x}dx$. The circuits of all sizes can be coupled to
+the marked tree so that for every compact interval $I$
+\[
+\sup_{s\in I}d_{\rm BL}\bigl(\mu_n(T_n(s)),\,(H_s)_\#\nu\bigr)\to0\qquad\text{in probability}.
+\]
+Moreover, for $0<b<3/4$ let \leavevmode\phantomsection\label{def:tb}$t_b(n)=\inf\{t:\int x\,\mu_n(t)(dx)\ge b\}$ be the first time at which the mean
+weight fraction reaches $b$, and let \leavevmode\phantomsection\label{def:sb}$s_b(\nu)$ be the number $s$ with $\int H_s\,d\nu=b$. Then
+$a\,t_b(n)-\log n\to s_b(\nu)$ in probability.
+\end{theorem}
+
+The measure $\nu$ is a function of the marked tree, and $\nu_r$ is a function of the gates that act on the growing tree
+before age $r$. So the macroscopic weight distribution that a circuit reaches at time $\frac53\log n$ is decided, up to a
+small error, by what happens in times of order one at the start. Averaging over the circuits replaces $\nu$ by the
+exponential law; in discrete time this averaged limit is \cite[Theorem 2.4]{ShmaloTransvection}. For uniform Clifford
+gates the operator of one circuit is a single string, and its weight fraction follows one deterministic curve with a random
+delay \cite[Corollary 2.6]{ShmaloTransvection}. For Haar gates the limit $(H_s)_\#\nu$ of one circuit is not a point mass.
+
+The first source of randomness is the speed at which the light cone grows. Let \leavevmode\phantomsection\label{def:Lambda}$\Lambda(t)$ be the set of
+qubits reached from the first qubit by time $t$, and let \leavevmode\phantomsection\label{def:W}$W=\lim_{r\to\infty}e^{-r}N(r)$, which has the Exp$(1)$
+law.
+
+\begin{theorem}[the share of the light cone]\label{thm:cone}
+There is a random probability measure \leavevmode\phantomsection\label{def:rho}$\rho$ on $(0,\infty)$, independent of $W$, such that $\nu$ is the image
+of $\rho$ under $x\mapsto W^ax$. The mean measure of $\rho$ is the Mittag-Leffler law of order $a$,
+\leavevmode\phantomsection\label{def:Gfun}$\EE\int x^j\rho(dx)=j!/\Gamma(1+aj)$, so that $\EE[\int x\,\nu(dx)\mid W]=W^a/\Gamma(1+a)$. In the coupling of
+Theorem~\ref{thm:limit},
+\[
+t_b(n)-\frac{\log n}{a}\to-\log W+\frac{s_b(\rho)}{a},\qquad
+t^{\rm lc}_\beta(n)-\log n\to-\log W+\log\frac{\beta}{1-\beta}
+\]
+in probability, where \leavevmode\phantomsection\label{def:tlc}$t^{\rm lc}_\beta(n)=\inf\{t:|\Lambda(t)|\ge\beta n\}$. For all small $b$ the variable
+$s_b(\rho)$ is not constant.
+\end{theorem}
+
+The two clocks run at different speeds, since the light cone fills the system at time $\log n$ and the operator becomes
+heavy at time $\frac53\log n$, but both carry the same delay $-\log W$. The operator then adds a second random delay
+$s_b(\rho)/a$, independent of the first.
+
+\begin{theorem}[regularity]\label{thm:regular}
+Let \leavevmode\phantomsection\label{def:hatnu}$\hat\nu(u)=\int e^{iux}\nu(dx)$. There is \leavevmode\phantomsection\label{def:Cdec}$C\in(0,\infty)$ with
+\[
+\EE|\hat\nu(u)|^2=(C+o(1))\,|u|^{-10/7}\qquad(|u|\to\infty),
+\]
+so that \leavevmode\phantomsection\label{def:etaS}$\EE\int(1+u^2)^\eta|\hat\nu(u)|^2du$ is finite exactly when $\eta<3/14$. Almost surely $\nu$ has a square
+integrable density with a version that is continuous and strictly positive on $(0,\infty)$. The same holds for $\rho$.
+\end{theorem}
+
+Hence in the limit the operator of one circuit, at every moment of the window, has a positive density of weight on the
+whole interval $(0,\frac34)$. Figure~\ref{fig:density} shows the densities of four circuits.
+
+\begin{theorem}[variances]\label{thm:var}
+Let \leavevmode\phantomsection\label{def:Z}$Z$ have the law $\nu$ given the marked tree, and let \leavevmode\phantomsection\label{def:cS}$\cS$ be the genealogy with its split times,
+the gates forgotten. Then $Z$ has the Exp$(1)$ law, and
+\leavevmode\phantomsection\label{def:Var}\begin{gather*}
+\Var\EE[Z\mid W]=\frac{\Gamma(1+2a)}{\Gamma(1+a)^2}-1,\qquad
+\Var\EE[Z\mid\cS]=\frac9{23},\\
+\Var\EE[Z\mid\cT]=\frac{54}{125},\qquad
+\EE\Var(Z\mid\cT)=\frac{71}{125}.
+\end{gather*}
+\end{theorem}
+
+Since $W$ is a function of $\cS$ and $\cS$ is a function of $\cT$, the unit variance of $Z$ is a sum of four shares:
+$0.3801$ from the amplitude of the light cone, $0.0112$ from the rest of the gate schedule, $0.0407$ from the Haar gates,
+and $0.5680$ from the drawing of the string from the operator, which no knowledge of the circuit removes. The variable $Z$
+is the rescaled weight that governs the window before saturation, where $H_s(Z)\approx e^sZ$.
+
+\subsection{Related work and method}
+Operator spreading in random circuits has been studied mainly through averages over the gates and through the fronts of
+local circuits \cite{NahumVijayHaah,ZhouChen}; for all-to-all circuits see \cite{BrownFawzi,BlakeLindenThompson}. In
+all-to-all systems the width of the operator size distribution stays comparable to its mean, because fluctuations from
+early times are amplified exponentially \cite{SchusterYao}. Theorems~\ref{thm:limit} and~\ref{thm:cone} describe this
+randomness for one circuit in the limit of large $n$. The
+averaged weight of the present model follows a birth and death chain, whose limit profiles were computed in
+\cite{ShmaloTransvection}, and the time at which the light cone fills the system was described in
+\cite[Theorem 1.3]{ShmaloPrecursor}. The proof of Theorem~\ref{thm:limit} rests on the fact that after a long but bounded
+time the remaining gates change the weight distribution very little beyond the drift given by the averaged chain, so that
+the randomness of one circuit is all created on the tree. Theorems~\ref{thm:regular} and~\ref{thm:var} use a recursion at the
+first split of the tree, which reduces to a finite system of equations because the fourth moments of a Haar gate are
+explicit \cite{CollinsSniady}.
+
+Section~\ref{sec:tree} couples the circuit with the tree and proves the two estimates used at finite $n$.
+Section~\ref{sec:limit} proves Theorems~\ref{thm:limit} and~\ref{thm:cone}, Section~\ref{sec:var} proves
+Theorem~\ref{thm:var}, and Sections~\ref{sec:two} and~\ref{sec:dens} prove Theorem~\ref{thm:regular}.
+Section~\ref{sec:profiles} computes the weight profiles, and Section~\ref{sec:open} collects open problems. The notation is
+listed in the table at the end.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/density.pdf}
+\caption{Left: the density of $\nu$ for four marked trees grown to age $9$, computed from the exact finite-age transform
+and smoothed by a Gaussian window of width $0.035$; the dashed line is the average $e^{-x}$. Right: two of these trees at
+ages $7$ (dotted) and $9$ (solid).}
+\label{fig:density}
+\end{figure}
+
+\section{The tree and the averaged chain}\label{sec:tree}
+
+\subsection{Coupling with the tree}
+Put \leavevmode\phantomsection\label{def:rn}$r_n=\frac1{10}\log n$.
+
+\begin{lemma}\label{lem:couple}
+The circuit on $n$ qubits can be coupled with the marked tree so that, with probability tending to one, for all $t\le r_n$
+the operator $O(t)$ equals $O_t$ on an injectively labelled set of qubits, tensored with the identity elsewhere, and
+$|\Lambda(t)|=N(t)$.
+\end{lemma}
+
+\begin{proof}
+A ring on a pair disjoint from $\Lambda(t)$ acts on the identity and changes nothing. A ring on a pair with exactly one
+qubit $i\in\Lambda(t)$ adds the other qubit $j$ to $\Lambda$; its gate, read on the ordered pair $(i,j)$, is again Haar, so
+this is a split of the individual $i$. Such rings occur at total rate $|\Lambda|(n-|\Lambda|)/(n-1)$, while the tree with
+$|\Lambda|$ individuals splits at rate $|\Lambda|$. The two differ by $|\Lambda|(|\Lambda|-1)/(n-1)$. Rings on pairs inside
+$\Lambda$ have no counterpart in the tree and occur at rate $|\Lambda|(|\Lambda|-1)/(2(n-1))$. Coupling the two maximally,
+the first discrepancy comes at a rate at most $3N(N-1)/(2(n-1))$. Since $\EE N(t)(N(t)-1)\le2e^{2t}$, the probability of a
+discrepancy before $r_n$ is $O(e^{2r_n}/n)\to0$.
+\end{proof}
+
+\subsection{The averaged weight chain}
+Let \leavevmode\phantomsection\label{def:cG}$\cG_v$ be the $\sigma$-field of the clocks and gates of the circuit up to time $v$, and let
+\leavevmode\phantomsection\label{def:K}$K(t)$ be the Markov chain on $\{1,\dots,n\}$ with rates
+\[
+k\to k+1\ \text{at}\ \frac{3k(n-k)}{5(n-1)},\qquad k\to k-1\ \text{at}\ \frac{k(k-1)}{5(n-1)}.
+\]
+We write \leavevmode\phantomsection\label{def:Ek}$\EE_k$ for its law started at $k$. Its drift is $ak-\frac45\,\frac{k(k-1)}{n-1}$.
+
+\begin{lemma}\label{lem:chain}
+For every function $g$ on $\{1,\dots,n\}$ and $v\le t$,
+\[
+\EE\Bigl[\sum_Pc_P(t)^2g(|P|)\Bigm|\cG_v\Bigr]=\sum_Pc_P(v)^2\,\EE_{|P|}\,g(K(t-v)).
+\]
+\end{lemma}
+
+\begin{proof}
+Let a gate $U$ act on the pair $e$, and write the operator as \leavevmode\phantomsection\label{def:AQ}$\sum_QA_Q\otimes Q$, where $Q$ runs over the strings off $e$
+and the $A_Q$ act on the two qubits of $e$. The gate fixes the identity component of each $A_Q$ and rotates its traceless
+part $B_Q$. Averaged over $U$, each of the fifteen nonidentity two-qubit strings receives the fraction $1/15$ of the squared
+mass of $B_Q$; nine of them have weight two and six have weight one. Hence a string whose restriction to $e$ is not the
+identity passes, on average, its mass to weight $|Q|+2$ with probability $3/5$ and to weight $|Q|+1$ with probability $2/5$.
+A string of weight $k$ has exactly one site in $e$ for $k(n-k)$ choices of $e$, and then moves to $k+1$ with probability
+$3/5$; it has both sites in $e$ for $\binom k2$ choices, and then moves to $k-1$ with probability $2/5$. Each pair rings at
+rate $1/(n-1)$. The mean of the new squared coefficients depends only on the old squared coefficients, so the identity holds
+after every ring by induction.
+\end{proof}
+
+On the tree there are no rings inside the set of occupied qubits, and the same computation shows that, given $\cT_r$, the
+mass at weight $k$ evolves on average as a pure birth chain with rate $ak$.
+
+\subsection{A fluid estimate}
+For $\beta>0$ let \leavevmode\phantomsection\label{def:Hbeta}$H_\beta(z)=z/(1+\beta z)$, so that $H=H_{4/3}$.
+
+\begin{lemma}\label{lem:fluid}
+Let \leavevmode\phantomsection\label{def:kappa}$0<a\le\kappa$, and let $K$ be a chain on $\{1,\dots,n\}$ with jumps $\pm1$, drift
+$ak-\kappa k(k-1)/(n-1)$ and total jump rate at most $C_0k$. Suppose that $\EE K(r)\le c_*e^{ar}$ and $\EE K(r)^2\le c_*e^{2ar}$.
+Then for $t\ge r$
+\[
+\EE\Bigl|\frac{K(t)}n-H_{\kappa/a}\Bigl(e^{a(t-r)}\frac{K(r)}n\Bigr)\Bigr|
+\le C'\,\frac{e^{at}}n\Bigl(e^{-ar/2}+\frac{t-r}{n-1}+\frac{e^{ar}}n\Bigr),
+\]
+where $C'$ depends only on $a,\kappa,C_0,c_*$.
+\end{lemma}
+
+\begin{proof}
+Put \leavevmode\phantomsection\label{def:Yfl}$Y(v)=e^{-av}K(v)$. Since $K(K-1)/(n-1)-K^2/n=-K(n-K)/(n(n-1))$, we have
+$dY=\bigl(-\kappa e^{av}Y^2/n+\iota(v)\bigr)dv+d\mathcal M_v$, where \leavevmode\phantomsection\label{def:iota}$0\le\iota\le\kappa Y/(n-1)$ and \leavevmode\phantomsection\label{def:Mmart}$\mathcal M$ is a compensated jump
+martingale with $d\langle\mathcal M\rangle_v\le C_0e^{-av}Y(v)\,dv$. The drift of $K$ is at most $aK$, so $\EE Y(v)\le c_*$ for
+$v\ge r$, hence $\EE(\mathcal M_t-\mathcal M_r)^2\le C_0c_*e^{-ar}/a$. Let \leavevmode\phantomsection\label{def:yfl}$y$ solve $y'=-\kappa e^{av}y^2/n$ with $y(r)=Y(r)$, that is
+$y(t)=Y(r)/\bigl(1+(\kappa/a)(e^{at}-e^{ar})Y(r)/n\bigr)$. The difference $\Delta=Y-y$ vanishes at $r$ and solves
+$d\Delta=-\zeta\,\Delta\,dv+d\mathcal E$, where $\zeta=\kappa e^{av}(Y+y)/n\ge0$ and $\mathcal E(v)=\mathcal M_v-\mathcal M_r+\int_r^v\iota$. Variation of constants gives
+$|\Delta(t)|\le2\sup_{[r,t]}|\mathcal E|$, and by Doob's inequality
+$\EE|\Delta(t)|\le4(C_0c_*/a)^{1/2}e^{-ar/2}+2\kappa c_*(t-r)/(n-1)$. Finally, with $x=e^{at}Y(r)/n$ and $\delta=K(r)/n$, one has
+$e^{at}y(t)/n=x/(1+(\kappa/a)(x-\delta))$, which differs from $H_{\kappa/a}(x)$ by at most $(\kappa/a)x\delta$, and
+$\EE\,x\delta\le c_*e^{at}e^{ar}/n^2$.
+\end{proof}
+
+\begin{lemma}\label{lem:cone}
+In the coupling of Lemma~\ref{lem:couple}, $|\Lambda(\log n+s)|/n\to H_1(We^s)$ in probability for every real $s$.
+\end{lemma}
+
+\begin{proof}
+The size of $\Lambda$ is a pure birth chain with rate $k(n-k)/(n-1)$, that is, with drift $k-k(k-1)/(n-1)$. On the event of
+Lemma~\ref{lem:couple}, $e^{-r_n}|\Lambda(r_n)|=e^{-r_n}N(r_n)\to W$. Lemma~\ref{lem:fluid} with $a=\kappa=1$, $r=r_n$ and
+$t=\log n+s$ gives $|\Lambda(t)|/n-H_1\bigl(e^se^{-r_n}|\Lambda(r_n)|\bigr)\to0$.
+\end{proof}
+
+Since $|\Lambda(t)|$ increases, it follows that $t^{\rm lc}_\beta(n)-\log n\to\log\frac\beta{1-\beta}-\log W$.
+
+\section{The limit law}\label{sec:limit}
+
+The measure $\nu$ is constructed on the tree as the limit of a measure valued martingale, and the circuit on $n$ qubits is
+then shown to follow it.
+
+\begin{lemma}\label{lem:mart}
+For every bounded measurable $f$ on $(0,\infty)$ the process $\nu_r(f)$ is a martingale for $(\cT_r)$.
+\end{lemma}
+
+\begin{proof}
+By the averaged chain on the tree, $\EE[\nu_{r+t}(f)\mid\cT_r]=\sum_k\pi_r(k)\,\EE f\bigl(e^{-a(r+t)}\Gamma_{\tilde K_t}\bigr)$,
+where \leavevmode\phantomsection\label{def:tK}$\tilde K_t$ is the pure birth chain with rate $ak$ started at $k$, after time $t$, and $\Gamma_{\tilde K_t}$ is a Gamma variable
+with that shape. Now $\tilde K_t$ is a sum of $k$ independent geometric variables on $\{1,2,\dots\}$ with success probability $e^{-at}$, and a
+sum of standard exponentials over such a geometric number of terms is exponential with rate $e^{-at}$. Hence $e^{-at}\Gamma_{\tilde K_t}$
+has the law of $\Gamma_k$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:limit}]
+\emph{The limit measure.} For rational $\lambda>0$ the bounded martingales $\nu_r(e^{-\lambda\cdot})$ converge almost surely. Since
+$\nu_0$ is the Exp$(1)$ law, Doob's inequality gives \leavevmode\phantomsection\label{def:PP}$\PP(\sup_r\nu_r([R,\infty))>\varepsilon)\le e^{-R}/\varepsilon$ and
+$\PP(\sup_r\nu_r((0,\delta])>\varepsilon)\le(1-e^{-\delta})/\varepsilon$. So almost surely the measures $\nu_r$ are tight in
+$(0,\infty)$, and they converge to a probability measure $\nu$ whose Laplace transform at rationals is the limit above.
+Bounded convergence gives $\EE[\nu(f)\mid\cT_r]=\nu_r(f)$, and $\EE\nu(f)=\nu_0(f)$. In particular
+$\EE\int x^j\nu(dx)=j!$. The mean \leavevmode\phantomsection\label{def:M}$M=\int x\,\nu(dx)$ satisfies \leavevmode\phantomsection\label{def:Mr}$\EE[M\mid\cT_r]=M_r=\int x\,\nu_r(dx)$.
+
+\emph{The future gates.} Fix $s$ and $\psi$ with $|\psi|\le1$ and Lipschitz constant $1$, put \leavevmode\phantomsection\label{def:Tfix}$T=T_n(s)$, and let
+\leavevmode\phantomsection\label{def:phi}$\phi_v(k)=\EE_k\psi(K(T-v)/n)$. By Lemma~\ref{lem:chain}, \leavevmode\phantomsection\label{def:Xv}$X_v=\sum_Pc_P(v)^2\phi_v(|P|)$ is a
+martingale on $[0,T]$ with $X_T=\int\psi\,d\mu_n(T)$. Two copies of the chain started at $k$ and $k+1$, run independently
+until they meet and together afterwards, have a nonnegative gap whose drift is at most $a$ times the gap; hence
+$|\phi_v(k+1)-\phi_v(k)|\le e^{a(T-v)}/n$. At a ring on $e$ the gate preserves, for each $Q$ in the decomposition of the
+proof of Lemma~\ref{lem:chain}, the mass of $B_Q$, and only moves it between the weights $|Q|+1$ and $|Q|+2$. Therefore
+$|X_v-X_{v-}|\le m_e\,e^{a(T-v)}/n$, where \leavevmode\phantomsection\label{def:me}$m_e\le1$ is the squared mass of the strings that are not the identity
+on $e$. Now $\sum_em_e\le(n-1)\sum_Pc_P^2|P|$, and the mean of $\sum_Pc_P(v)^2|P|$ is at most $e^{av}$. The martingale $X$
+has finite variation, so its quadratic variation is the sum of the squared jumps, and
+\[
+\EE(X_T-X_r)^2\le\int_r^T\EE\sum_e\frac{m_e^2}{n-1}\,\frac{e^{2a(T-v)}}{n^2}\,dv
+\le\frac1{n^2}\int_r^Te^{2a(T-v)}e^{av}\,dv\le\frac{e^{2s}e^{-ar}}a.
+\]
+
+\emph{Identification.} Fix $r$ and $k$. Start the chain at time $r$ from $k$ and couple it, up to a time $r'>r$, with the
+linear birth chain of rate $a$; the two differ before $r'$ with probability $O(1/n)$. The moments of the chain at time $r'$ are
+bounded by those of the birth chain, so Lemma~\ref{lem:fluid} applies from time $r'$ with a constant that does not depend on
+$r'$, and here $\kappa/a=4/3$. It gives
+\[
+\frac{K(T)}n-H\bigl(e^{s-ar}\,e^{-a(r'-r)}K(r')\bigr)\to0
+\]
+in $L^1$ up to an error of order $e^se^{-ar'/2}$. As $r'\to\infty$, $e^{-a(r'-r)}$ times the birth chain tends in law to
+$\Gamma_k$. Hence $\phi_r(k)\to\EE\,\psi\bigl(H(e^{s-ar}\Gamma_k)\bigr)$ as $n\to\infty$. On the event of
+Lemma~\ref{lem:couple}, therefore,
+\[
+X_r=\sum_k\pi_r(k)\,\phi_r(k)\to\nu_r(\psi\circ H_s).
+\]
+Comparing $X_T$ with $X_r$, then $X_r$ with $\nu_r(\psi\circ H_s)$, and then letting $r\to\infty$, we get
+$\int\psi\,d\mu_n(T_n(s))\to\nu(\psi\circ H_s)$ in probability.
+
+\emph{Uniformity.} The admissible functions $\psi$ form a compact set in the uniform norm, so
+$d_{\rm BL}\to0$ for each $s$. One ring changes $\int\psi\,d\mu_n$ by at most $m_e/n\le1/n$, and the number of rings in a
+time $\delta/a$ is Poisson with mean $n\delta/(2a)$. The limit is Lipschitz in $s$, with constant at most $3/16$. A finite
+grid in $s$ finishes the proof of the uniform statement.
+
+\emph{Hitting times.} The function $s\mapsto\int H_s\,d\nu$ is continuous and strictly increasing from $0$ to $3/4$. The
+uniform convergence above applies to $\psi(x)=x$. It remains to exclude an early crossing of the level $b$. The mean weight
+$\sum_Pc_P^2|P|$ increases at a ring on $e$ by at most $m_e$, so the expectation of the supremum of the mean weight fraction
+up to time $T_n(-B)$ is at most $1/n+e^{-B}/a$. Choosing $B$ large and using the uniform convergence on
+$[-B,s_b(\nu)+1]$ gives $a\,t_b(n)-\log n\to s_b(\nu)$.
+\end{proof}
+
+\begin{remark}
+Every limit point of $\mu_n(T_n(s))$ is thus read off the marked tree. The weight distribution of the tree operator at age
+$r$, with each weight $k$ replaced by the Gamma variable $e^{-ar}\Gamma_k$, is already the conditional expectation of
+$\nu$. Figure~\ref{fig:ages} shows how quickly the mean weight fraction $\int H_s\,d\nu_r$ settles.
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/ages.pdf}
+\caption{The curves $s\mapsto\int H_s\,d\nu_r$ for two marked trees read at ages $r=3,5,7,9$.}
+\label{fig:ages}
+\end{figure}
+
+\subsection{The share of the light cone}\label{sec:cone}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cone}]
+Split the tree into its jump chain, that is the order in which individuals split together with the gates, and its waiting
+times. If \leavevmode\phantomsection\label{def:Sj}$S_j$ is the age at which the population reaches $j$, then $S_j=\sum_{i<j}E_i/i$ with independent
+standard exponentials $E_i$ that are independent of the jump chain, and $je^{-S_j}\to W$. So $W$ is a function of the waiting
+times. By \eqref{eq:nur}, $\nu_{S_j}$ is the image under $x\mapsto(je^{-S_j})^ax$ of
+\leavevmode\phantomsection\label{def:rhoj}\[
+\rho_j=\sum_k\pi_{S_j}(k)\,\mathrm{Law}(j^{-a}\Gamma_k),
+\]
+which is a function of the jump chain only. Since $\nu_r\to\nu$ as $r\to\infty$, and $S_j\to\infty$, the measures $\rho_j$
+converge to the image of $\nu$ under $x\mapsto W^{-a}x$. This limit $\rho$ is a function of the jump chain, hence
+independent of $W$. Taking moments in $\int x^j\nu(dx)=W^{aj}\int x^j\rho(dx)$ gives
+$j!=\EE W^{aj}\,\EE\int x^j\rho(dx)$, and $\EE W^{aj}=\Gamma(1+aj)$. The law with these moments is the Mittag-Leffler law
+of order $a$ \cite[Definition 2.1]{Bercu}.
+
+Next, $\int H_s\,d\nu=\int H(e^{s}W^ax)\rho(dx)$, so $s_b(\nu)=s_b(\rho)-a\log W$. The two limits of the theorem follow from
+Theorem~\ref{thm:limit} and Lemma~\ref{lem:cone}. It remains to see that $s_b(\rho)$ is not constant. As $s\to-\infty$,
+$\int H_s\,d\rho=e^sm_1(1+o(1))$ with \leavevmode\phantomsection\label{def:mone}$m_1=\int x\,\rho(dx)$, by dominated convergence, so $s_b(\rho)-\log b\to-\log m_1$
+as $b\to0$. Since $M=W^am_1$ with independent factors,
+\[
+\EE m_1^2=\frac{\EE M^2}{\Gamma(1+2a)}=\frac{179/125}{\Gamma(1+2a)}>\frac1{\Gamma(1+a)^2}=(\EE m_1)^2,
+\]
+where $\EE M^2=1+\Var M$ is given by Theorem~\ref{thm:var}. So $m_1$, and with it $s_b(\rho)$ for small $b$, is not
+constant.
+\end{proof}
+
+Figure~\ref{fig:cone} compares $M_r$ with the amplitude $N(r)e^{-r}$ for $400$ trees grown to age $7$. The correlation of
+$M_r$ with $(N(r)e^{-r})^a$ is $0.95$, against $0.94$ in the limit, and the sample variance of
+$M_r\Gamma(1+a)/(N(r)e^{-r})^a$ is $0.034$, against $\frac{179}{125}\Gamma(1+a)^2/\Gamma(1+2a)-1=0.038$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/cone.pdf}
+\caption{Left: the mean $M_r$ of $\nu_r$ against $N(r)e^{-r}$ for $400$ marked trees at age $r=7$, with the conditional mean
+$W^a/\Gamma(1+a)$ of Theorem~\ref{thm:cone}. Right: the distribution functions of $M_r$ and of $M_r$ divided by that
+conditional mean.}
+\label{fig:cone}
+\end{figure}
+
+\section{Variances}\label{sec:var}
+
+\subsection{Gate moments}
+For a gate $U$ let
+\leavevmode\phantomsection\label{def:D}\[
+D_{\alpha,xy}=\tfrac14\tr\bigl((\sigma_x\otimes\sigma_y)\,U(\sigma_\alpha\otimes\sigma_0)U^\dagger\bigr),\qquad
+\alpha\in\{1,2,3\},\quad x,y\in\{0,1,2,3\},
+\]
+so that $D_{\alpha,00}=0$ and, for each $\alpha$, $\sum_{x,y}D_{\alpha,xy}^2=1$. For a permutation $\omega$ of four letters
+let $\mathsf P_\omega$ be the operator on $(\mathbb C^2)^{\otimes4}$ that permutes the factors, and for $x\in\{0,\dots,3\}^4$
+let \leavevmode\phantomsection\label{def:T}$T_\omega(x)=\tr\bigl((\sigma_{x_1}\otimes\dots\otimes\sigma_{x_4})\mathsf P_\omega\bigr)$. By Weingarten calculus on
+$U(4)$ \cite[Section 2]{CollinsSniady},
+\begin{equation}\label{eq:wg}
+\EE\prod_{m=1}^4D_{\alpha_m,x_my_m}=4^{-4}\sum_{\omega,\omega'\in S_4}(V^{-1})_{\omega\omega'}\,
+T_\omega(\alpha)\,2^{\#\omega}\,T_{\omega'}(x)\,T_{\omega'}(y),
+\end{equation}
+\leavevmode\phantomsection\label{def:V}where $V_{\omega\omega'}=4^{\#(\omega^{-1}\omega')}$ and $\#$ counts cycles. All the constants below are finite
+sums of this kind, computed in rational arithmetic by the program \texttt{exact\_moments.py} in the repository.
+
+\subsection{One split}
+At each individual $i$ of the tree write \leavevmode\phantomsection\label{def:Ax}$O_r=\sum_{x=0}^3\sigma_x\otimes A_x$, with $\sigma_x$ on the qubit of $i$, and
+let \leavevmode\phantomsection\label{def:G}$G_i$ be the symmetric $3\times3$ matrix of the inner products of $A_1,A_2,A_3$ in the Pauli basis. Then
+$\tr G_i$ is the mass of the strings that occupy $i$, and $\sum_i\tr G_i$ is the mean weight. A split of $i$ into two
+individuals with qubits $L$ and $R$ gives
+\[
+(G_L)_{xz}=\sum_{y=0}^3\sum_{\alpha,\beta=1}^3D_{\alpha,xy}D_{\beta,zy}(G_i)_{\alpha\beta},
+\]
+and similarly for $G_R$, and leaves $G_j$ for $j\ne i$ unchanged. The mean weight increases by
+\leavevmode\phantomsection\label{def:J}$J=\tr G_L+\tr G_R-\tr G_i$, the mass of the strings that occupy both new qubits.
+
+\begin{lemma}\label{lem:split}
+Conditionally on the past, $\EE J=a\tr G_i$, and
+\[
+\EE\begin{pmatrix}(\tr G_L)^2+(\tr G_R)^2\\ \tr G_L^2+\tr G_R^2\end{pmatrix}
+=A\begin{pmatrix}(\tr G_i)^2\\ \tr G_i^2\end{pmatrix},\qquad
+\EE J^2=\gamma\cdot\begin{pmatrix}(\tr G_i)^2\\ \tr G_i^2\end{pmatrix},
+\]
+where\leavevmode\phantomsection\label{def:A} $A=\frac1{280}\begin{pmatrix}361&15\\117&115\end{pmatrix}$ and\leavevmode\phantomsection\label{def:gamma}
+$\gamma=\frac1{280}(99,9)$.
+\end{lemma}
+
+\begin{proof}
+A rotation of the three axes at $i$ can be absorbed into the Haar gate, so we may take $G_i$ diagonal with entries
+$\lambda_\alpha$. Each left side is then a quadratic form $\sum_{\alpha,\beta}c_{\alpha\beta}\lambda_\alpha\lambda_\beta$, and by
+invariance under the rotations that permute the axes, $c_{\alpha\beta}$ depends only on whether $\alpha=\beta$. So it is a
+combination of $\sum_\alpha\lambda_\alpha^2=\tr G_i^2$ and $(\sum_\alpha\lambda_\alpha)^2=(\tr G_i)^2$. Formula \eqref{eq:wg} gives the
+two coefficients. The first identity is Lemma~\ref{lem:chain} on the tree.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:var}]
+Given the marked tree, $\EE[Z\mid\cT]=M$. Since $\EE\nu$ is the Exp$(1)$ law, $Z$ is standard exponential, so
+$\Var Z=1$ and $\EE\Var(Z\mid\cT)=1-\Var M$.
+
+The process $e^{-ar}\sum_i\tr G_i=M_r$ is a martingale with $M_0=1$ and jumps $e^{-ar}J$ at rate one for every individual.
+Put \leavevmode\phantomsection\label{def:Phi}$\Phi(v)=\EE\sum_i\bigl((\tr G_i)^2,\tr G_i^2\bigr)$. By Lemma~\ref{lem:split}, $\Phi'=(A-1)\Phi$ and
+$\Phi(0)=(1,1)$. Hence $\Var M=\int_0^\infty e^{-2av}\gamma\cdot\Phi(v)\,dv=\gamma\cdot\bigl((1+2a)-A\bigr)^{-1}(1,1)$,
+the integral converging because the row sums of $A$ are at most $47/35<1+2a$. Here
+$((1+2a)-A)^{-1}(1,1)=(\frac{86}{75},\frac{62}{75})$, and $\Var M=54/125$.
+
+Now condition on $\cS$. Under the gates alone, each child receives in expectation $4/5$ of the mass \leavevmode\phantomsection\label{def:taui}$\tau_i=\EE[\tr G_i\mid\cS]$
+of its parent, since twelve of the fifteen nonidentity two-qubit strings occupy a given qubit. So $\tau_i=(4/5)^{\text{depth of
+}i}$ is a function of $\cS$, and $\EE[M_r\mid\cS]=e^{-ar}\sum_i\tau_i$. At a split, $\sum_i\tau_i$ grows by $\frac35\tau_i=a\tau_i$, so this is
+a martingale for $\cS$ with jumps $e^{-ar}a\tau_i$, while $\sum_i\tau_i^2$ is multiplied in expectation by the rate
+$\frac{32}{25}-1=\frac7{25}$. Hence $\Var\EE[M\mid\cS]=a^2\int_0^\infty e^{-(2a-7/25)v}dv=9/23$. Finally $W$ is a
+function of $\cS$, and by Theorem~\ref{thm:cone}, $\EE[Z\mid W]=W^a/\Gamma(1+a)$, whose variance is
+$\Gamma(1+2a)/\Gamma(1+a)^2-1$.
+\end{proof}
+
+\section{The two-point transform}\label{sec:two}
+
+\subsection{The matrix transform}
+It is convenient to let the operator start from any of the three axes. For a unit vector $b\in\mathbb R^3$ let the tree
+operator start from $\sum_\alpha b_\alpha\sigma_\alpha$, and let \leavevmode\phantomsection\label{def:nub}$\nu_r^b$ and $\nu^b$ be the corresponding measures.
+A rotation at the root can be absorbed into the first gate, so $\nu^b$ has the law of $\nu$. The coefficients of the
+operator depend linearly on $b$, through an isometry \leavevmode\phantomsection\label{def:Cr}$C_r$ from $\mathbb R^3$ into the traceless operators of the
+$N(r)$ qubits. With $\Pi_k$ the projection on strings of weight $k$, let\leavevmode\phantomsection\label{def:Fr}
+\[
+F_r(z)=\sum_{k\ge1}C_r^{\mathsf T}\Pi_kC_r\,(1+e^{-ar}z)^{-k},\qquad\operatorname{Re}z\ge0,
+\]
+a $3\times3$ matrix, so that $b^{\mathsf T}F_r(z)b=\int e^{-zx}\nu^b_r(dx)$. Applying Theorem~\ref{thm:limit} to the vectors
+$b=e_\alpha$ and $(e_\alpha\pm e_\beta)/\sqrt2$ gives a random positive semidefinite matrix measure \leavevmode\phantomsection\label{def:R}$R(dx)$ with
+$\nu^b=b^{\mathsf T}Rb$ for all $b$, and \leavevmode\phantomsection\label{def:F}$F_r(z)\to F(z)=\int e^{-zx}R(dx)$. Replacing $b$ by $Ob$ with
+$O\in SO(3)$ amounts to a one-qubit rotation before the first gate, which leaves the law of the gate unchanged. So
+$O^{\mathsf T}F(z)O$ has the law of $F(z)$, the matrix $\EE F(z)$ is scalar, and $\EE F(z)=(1+z)^{-1}1_3$ by
+Theorem~\ref{thm:limit}. The same holds for $F_r$.
+
+Let \leavevmode\phantomsection\label{def:tF}$\tilde F=1\oplus F$ be the $4\times4$ matrix that acts on the identity and the three axes, and write the
+first split as taking place at age \leavevmode\phantomsection\label{def:theta}$\theta$ with gate $U$. A string $\sigma_x\otimes\sigma_y$ on the two
+individuals evolves as a product of the two subtrees, and weights add. Hence
+\begin{equation}\label{eq:rec}
+F(z)=D^{\mathsf T}\bigl(\tilde F^{(1)}(e^{-a\theta}z)\otimes\tilde F^{(2)}(e^{-a\theta}z)\bigr)D,
+\end{equation}
+where $D$ is the $16\times3$ isometry $D_{\alpha,xy}$ and $F^{(1)},F^{(2)}$ are independent copies of $F$, independent of
+$\theta$ and $U$.
+
+\subsection{The closed equations}
+Let\leavevmode\phantomsection\label{def:qp}
+\[
+q(z,w)=\EE F_{11}(z)F_{11}(w),\qquad p(z,w)=\EE F_{11}(z)F_{22}(w),
+\]
+and \leavevmode\phantomsection\label{def:fg}$f=(1+z)^{-1}$, $g=(1+w)^{-1}$.
+
+\begin{proposition}\label{prop:two}
+We have
+\[
+q(z,w)=\int_0^\infty e^{-\theta}\Psi_1\bigl(e^{-a\theta}z,e^{-a\theta}w\bigr)\,d\theta,\qquad
+p(z,w)=\int_0^\infty e^{-\theta}\Psi_2\bigl(e^{-a\theta}z,e^{-a\theta}w\bigr)\,d\theta,
+\]
+where, with all of $q,p,f,g$ taken at the same point,\leavevmode\phantomsection\label{def:Psi}
+\begin{align*}
+140\Psi_1&=20q+6fg+30(f+g)p+51q^2-6qp+9p^2,\\
+560\Psi_2&=15q+35p+36fg+(f+g)(21q+117p)+12q^2+153qp+33p^2.
+\end{align*}
+Consequently \leavevmode\phantomsection\label{def:Qt}$Q(t)=(q,p)(e^{at}z,e^{at}w)$ solves $Q'=(\Psi_1,\Psi_2)-Q$, and the values $(q_r,p_r)$ at age $r$ are obtained from
+the same equation started at $t=-r$ from $q=p=fg$.
+\end{proposition}
+
+\begin{proof}
+Let \leavevmode\phantomsection\label{def:Atwo}$A_x=\EE\tilde F_{x_1x_2}(z)\tilde F_{x_3x_4}(w)$ for $x\in\{0,\dots,3\}^4$. Invariance under rotations and the symmetry
+of $F$ make the block with all $x_i\ne0$ equal to
+$p\,\delta_{x_1x_2}\delta_{x_3x_4}+\frac{q-p}2(\delta_{x_1x_3}\delta_{x_2x_4}+\delta_{x_1x_4}\delta_{x_2x_3})$. If $x_1=x_2=0$
+and $x_3,x_4\ne0$ then $A_x=g\,\delta_{x_3x_4}$; if $x_3=x_4=0$ and $x_1,x_2\ne0$ then $A_x=f\,\delta_{x_1x_2}$; $A_{0000}=1$;
+and $A_x=0$ if exactly one of $x_1,x_2$, or exactly one of $x_3,x_4$, vanishes. By \eqref{eq:rec} and \eqref{eq:wg},
+the conditional expectation of $F_{\alpha\alpha}(z)F_{\beta\beta}(w)$ given $\theta$ is
+\[
+4^{-4}\sum_{\omega,\omega'}(V^{-1})_{\omega\omega'}\,T_\omega(\alpha\alpha\beta\beta)\,2^{\#\omega}B_{\omega'}^2,\qquad
+B_\omega=\sum_xA_x\,T_\omega(x),
+\]
+with $A$ taken at $(e^{-a\theta}z,e^{-a\theta}w)$: the two children are independent and have the same moments. The case
+$\alpha=\beta=1$ is $\Psi_1$ and the case $\alpha=1$, $\beta=2$ is $\Psi_2$. The integral equations follow, and differentiating
+along $(e^{at}z,e^{at}w)$ gives the differential equation. At finite age the split happens before $r$ with density
+$e^{-\theta}$ and the children have age $r-\theta$; if it does not, $F_r=(1+e^{-ar}z)^{-1}1_3$.
+\end{proof}
+
+The same argument applies to the conditional mean \leavevmode\phantomsection\label{def:l}$\EE[F(z)\mid\cS]=l(z)\,1_3$, which the gates make a multiple
+of the identity: at a split $l=\EE_U$ of \eqref{eq:rec} equals $\frac15(l_1+l_2+3l_1l_2)$. Hence \leavevmode\phantomsection\label{def:h}$h(z,w)=\EE\,l(z)l(w)$
+satisfies the equation of Proposition~\ref{prop:two} with $(\Psi_1,\Psi_2)$ replaced by
+\[
+\Psi_0=\tfrac2{25}(h+fg)+\tfrac6{25}(f+g)h+\tfrac9{25}h^2.
+\]
+
+\begin{remark}\label{rem:trunc}
+The ages can be truncated with an explicit error. For $\operatorname{Re}z\ge0$ the process $b^{\mathsf T}F_r(z)b$
+is a martingale, a split of $i$ moves it by at most $e^{-ar}|z|\tr G_i$, and $\EE\sum_i(\tr G_i)^2\le e^{12r/35}$ since the
+row sums of $A$ are at most $47/35$. Hence $\EE|b^{\mathsf T}(F(z)-F_r(z))b|^2\le\frac76|z|^2e^{-6r/7}$, and therefore
+$|q-q_r|$ and $|p-p_r|$ are at most $\frac76|zw|\,e^{-6r/7}$.
+\end{remark}
+
+\subsection{Fourier decay}
+
+\begin{proof}[Proof of the first part of Theorem~\ref{thm:regular}]
+Take $z=-iu$ and $w=iu$ with $u>0$, so that $q=\EE|F_{11}(-iu)|^2=\EE|\hat\nu(u)|^2$, and $p$ is real with $|p|\le q$.
+Here $fg=(1+u^2)^{-1}$, $f+g=2(1+u^2)^{-1}$, and Jensen's inequality gives $q\ge(1+u^2)^{-1}$. The equation of
+Proposition~\ref{prop:two} for $q$ reads
+\begin{equation}\label{eq:q}
+a\,u\,q'(u)=-\frac67q+\frac{6+60p}{140(1+u^2)}+\frac{51q^2-6qp+9p^2}{140}.
+\end{equation}
+The last numerator lies between $0$ and $66q^2$. Since $q\le1$, \eqref{eq:q} first gives
+$uq'\le-\frac9{14}q+C_1(1+u^2)^{-1}$, so $q=O(u^{-9/14})$. Then for large $u$ the quadratic term is at most
+$(\frac67-a)q$, so $(uq)'\le C_2u^{-2}$ and $q=O(1/u)$. Now \eqref{eq:q} becomes $a\,uq'=-\frac67q+O(u^{-2})$, that is
+$(u^{10/7}q)'=O(u^{-11/7})$, so $u^{10/7}q$ has a limit $C$. Once $q<1/10$ the last two terms of \eqref{eq:q} are
+nonnegative, so $u^{10/7}q$ increases from a positive value, and $C>0$. The statement about $\eta$ follows since
+$\EE|\hat\nu(u)|^2$ is even in $u$.
+\end{proof}
+
+With $\eta=0$ this shows that $\nu$ has almost surely a square integrable density. Since $\rho$ is a dilation of $\nu$, so
+does $\rho$. Figure~\ref{fig:power} shows the decay; the constant is approximately $1.42$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/power.pdf}
+\caption{Left: $\EE|\hat\nu(u)|^2$ from Proposition~\ref{prop:two}, its value at age $7$, the average of $400$ marked trees of
+age $7$ with two standard errors, and $|\EE\hat\nu(u)|^2=(1+u^2)^{-1}$ (dashed). Right: $u^{10/7}\,\EE|\hat\nu(u)|^2$.}
+\label{fig:power}
+\end{figure}
+
+\section{Continuity and positivity of the density}\label{sec:dens}
+
+By the last section, $R(dx)$ has a positive semidefinite matrix density in $L^2$, again written $R(x)$. Let
+\leavevmode\phantomsection\label{def:chi}$\chi(x)=\tr R(x)$, extended by zero to $x\le0$. Then $\EE\chi(x)=3e^{-x}$ for $x>0$.
+
+\begin{lemma}\label{lem:tail}
+For $0<\eta<3/14$ there is $C_\eta$ with $\EE\|\chi(\cdot-x_0)-\chi\|_2^2\le C_\eta|x_0|^{2\eta}$ for all real $x_0$ and
+$\EE\|1_{[y,\infty)}\chi\|_2\le C_\eta e^{-\eta y}$ for all $y\ge0$.
+\end{lemma}
+
+\begin{proof}
+Write $\chi$ as the sum of the densities of $\nu^{e_\alpha}$. The first bound follows from Plancherel's identity,
+$|e^{iux_0}-1|\le2|ux_0|^\eta$ and Theorem~\ref{thm:regular}. For the second, put $\delta=e^{-y}$ and
+\leavevmode\phantomsection\label{def:chid}$\chi_\delta(x)=\delta^{-1}\int_0^\delta\chi(x-x_0)\,dx_0$. By the first bound $\EE\|\chi-\chi_\delta\|_2\le C\delta^{\eta}$. Let
+$m=\int_{y-1}^\infty\chi$. Then $\sup_{x\ge y}\chi_\delta(x)\le m/\delta$ and $\int_y^\infty\chi_\delta\le m$, so
+$\|1_{[y,\infty)}\chi_\delta\|_2\le m\,\delta^{-1/2}$, whose mean is at most $3e\,e^{-y/2}$.
+\end{proof}
+
+At the first split, write \leavevmode\phantomsection\label{def:xi}$\xi=Db$ for the image of a unit vector $b$, and decompose it into the part $\xi_L$ on the
+strings $\sigma_x\otimes\sigma_0$, the part $\xi_R$ on $\sigma_0\otimes\sigma_y$ and the part $\xi_\times$ on the strings that
+occupy both qubits, with $x,y\ne0$. The matrix $\tilde F^{(1)}\otimes\tilde F^{(2)}$ is block diagonal for this
+decomposition, so \eqref{eq:rec} says that $\nu^b$ is the image under $x\mapsto e^{-a\theta}x$ of
+\begin{equation}\label{eq:sectors}
+\xi_L^{\mathsf T}R^{(1)}\xi_L+\xi_R^{\mathsf T}R^{(2)}\xi_R+\xi_\times^{\mathsf T}(R^{(1)}*R^{(2)})\xi_\times,
+\end{equation}
+where \leavevmode\phantomsection\label{def:conv}$R^{(1)}*R^{(2)}$ is the Kronecker convolution $\int R^{(1)}(y)\otimes R^{(2)}(x-y)\,dy$, a $9\times9$ positive
+semidefinite matrix.
+
+\begin{proof}[Proof of the rest of Theorem~\ref{thm:regular}]
+\emph{Continuity.} The last term of \eqref{eq:sectors} has a density
+\leavevmode\phantomsection\label{def:d}$d(x)$ that is continuous, being a convolution of functions in $L^2$, and satisfies $d\le\chi_1*\chi_2$. Splitting the
+integral at $y=x/2$ and using Lemma~\ref{lem:tail} and independence gives $\EE\sup_{x\ge y}d(x)\le Ce^{-\eta y/2}$,
+uniformly in $\xi$. The first two terms of \eqref{eq:sectors} are again measures of the form $\nu^{b'}$, for the two
+subtrees, with weights $|\xi_L|^2$ and $|\xi_R|^2$. Apply the decomposition to them, and repeat. A node $v$ of the binary
+tree at depth $k$ gets a weight \leavevmode\phantomsection\label{def:varpi}$\varpi_v$, the product of the squared norms along its ancestors, and a total age $S_v$, the sum
+of the waiting times from the root to $v$ inclusive. Since $\EE|\xi_L|^2=\EE|\xi_R|^2=1/5$, we have
+$\EE\sum_{|v|=k}\varpi_v=(2/5)^k$. So the remaining mass tends to zero, and the density of $\nu^b$ is the series
+$\sum_v\varpi_ve^{aS_v}d_v(e^{aS_v}x)$, where \leavevmode\phantomsection\label{def:dv}$d_v$ is the convolution term at $v$. For $x\ge\varepsilon$ each term is at most
+$\varpi_v\,y\sup_{z\ge y\varepsilon}d_v(z)$ with $y=e^{aS_v}\ge1$, whose conditional expectation is at most $\varpi_vC_\varepsilon$. Hence
+the series converges uniformly on $[\varepsilon,\infty)$, and the density of $\nu^b$ has a continuous version on $(0,\infty)$.
+Apply this at every node and for the vectors $e_\alpha$ and $(e_\alpha\pm e_\beta)/\sqrt2$. We obtain continuous matrix densities
+$R_v$ for all nodes, and the root identity \eqref{eq:sectors} holds at every $x>0$.
+
+\emph{Full support.} Let \leavevmode\phantomsection\label{def:chiv}$\chi_v=\tr R_v$. Fix a positive semidefinite matrix measure $R'$ and a set $I$ with $R'(I)\ne0$.
+Since $\EE\,\xi_L\xi_L^{\mathsf T}=1_3/15$, the number $\xi_L^{\mathsf T}R'(I)\xi_L$ has positive mean; it is a real analytic function of
+$U$, hence positive for almost every $U$. The same applies to $\xi_R$, and to $\xi_\times$ with $R^{(1)}(I_1)\otimes R^{(2)}(I_2)$.
+Taking the countably many rational intervals, we see that almost surely the support of $\nu^b$ before dilation contains
+$\operatorname{supp}\chi_1$, $\operatorname{supp}\chi_2$ and their sum. Now cut the tree at an integer age $t$. By the lack of
+memory, each of the $N(t)$ individuals starts a fresh marked tree, and by induction the support of $\chi$ contains
+$e^{-at}\{\sum_{i\in S}x_i\}$ for every nonempty set $S$ of individuals and all $x_i$ in the supports of their fresh traces.
+Each fresh trace charges $(1,2)$ with a probability $p_*>0$, and $\PP(N(t)<e^{0.8t})\le e^{-0.2t}$. By Chebyshev's inequality
+and Borel--Cantelli, for all large integers $t$ at least $p_*e^{0.8t}/2$ individuals have such a point $x_i$. Their partial
+sums, multiplied by $e^{-at}$, have gaps at most $2e^{-at}$ and reach values that tend to infinity. So the support of every
+$\chi_v$, and of every $\nu^b_v$, is $[0,\infty)$.
+
+\emph{Positivity.} For $x>0$ let \leavevmode\phantomsection\label{def:Ktwo}$K_2(x)=\int_0^xR_1(y)\otimes R_2(x-y)\,dy$. Its trace is $\chi_1*\chi_2(x)>0$ by full support and
+continuity, so $\EE_Ud(x)=\tr K_2(x)/15>0$. By analyticity $d(x)>0$ for almost every $U$, and by Fubini $d>0$ almost
+everywhere. So the density of $\nu^b$ is positive almost everywhere, and every $R_v$ has rank at least one almost
+everywhere. From \eqref{eq:sectors}, $R_v\succeq e^{a\theta_v}\bigl(L_1^{\mathsf T}R_{v1}L_1+L_2^{\mathsf T}R_{v2}L_2\bigr)(e^{a\theta_v}\,\cdot\,)$,
+where $v1,v2$ are the children, $\succeq$ is the order of positive semidefinite matrices and \leavevmode\phantomsection\label{def:Lone}$L_1,L_2$ are the $3\times3$ blocks of $D$ on the single strings. Both blocks are
+invertible almost surely, since their determinants are analytic in $U$ and nonzero at the identity and at the swap gate respectively. Replacing
+$U$ by $(U_1\otimes U_2)U$ with one-qubit unitaries $U_1,U_2$ replaces $L_i$ by $O_iL_i$ with $O_i\in SO(3)$. As $SO(3)$ acts
+transitively on lines and on planes, the range of $L_1^{\mathsf T}O_1^{\mathsf T}R_{v1}O_1L_1+L_2^{\mathsf T}O_2^{\mathsf T}R_{v2}O_2L_2$ has
+dimension $\min(3,k_1+k_2)$ for some, hence for almost every, pair $(O_1,O_2)$, when $R_{v1},R_{v2}$ have ranks $k_1,k_2$. So
+ranks at least $1$ everywhere in the tree give ranks at least $2$, and then $3$, almost everywhere. Now $R_1(y)$ and $R_2(x-y)$
+are positive definite for almost every $y\in(0,x)$, so $K_2(x)$ is positive definite for \emph{every} $x>0$. Since
+$\xi_\times\ne0$ almost surely, $d(x)>0$ for all $x>0$. Hence the density of $\nu^b$ is positive everywhere on $(0,\infty)$. The
+statement for $\rho$ follows by dilation.
+\end{proof}
+
+\begin{corollary}\label{cor:kolm}
+In the coupling of Theorem~\ref{thm:limit}, the distribution function of $\mu_n(T_n(s))$ converges in probability, uniformly in
+its argument and in $s$ in compact sets, to that of $(H_s)_\#\nu$, which has a strictly positive density on all of $(0,3/4)$.
+\end{corollary}
+
+\begin{proof}
+The limit has a continuous distribution function, continuous in $s$, so weak convergence is uniform. The density is that of
+Theorem~\ref{thm:regular} transported by $H_s$.
+\end{proof}
+
+\section{Weight profiles}\label{sec:profiles}
+
+Let\leavevmode\phantomsection\label{def:ms} $m_s=\int H_s\,d\nu$ be the limiting mean weight fraction of one circuit at time $T_n(s)$, and
+\leavevmode\phantomsection\label{def:ds}$d_s=4e^s/3$. Since $H(z)=\frac34\bigl(1-(1+4z/3)^{-1}\bigr)$,
+\leavevmode\phantomsection\label{def:L}\[
+m_s=\frac34\Bigl(1-\int_0^\infty e^{-x}L(d_sx)\,dx\Bigr),\qquad L(z)=\int e^{-zy}\nu(dy)=F_{11}(z).
+\]
+Its mean is the averaged profile $\frac34(1-\int_0^\infty e^{-x}(1+d_sx)^{-1}dx)$, and by Fubini,
+\leavevmode\phantomsection\label{def:Cov}\[
+\Cov(m_s,m_t)=\frac9{16}\int_0^\infty\!\!\int_0^\infty e^{-x-y}\Bigl[q(d_sx,d_ty)-\frac1{(1+d_sx)(1+d_ty)}\Bigr]dx\,dy.
+\]
+Replacing $q$ by $h$ gives the covariance of $\EE[m_s\mid\cS]$, the part due to the gate schedule. If one string is drawn from
+the operator, the variance of its limiting weight fraction is obtained from the same formula with $s=t$ and $q$ replaced by
+$(1+d_s(x+y))^{-1}$; the difference is the mean over circuits of the variance within one circuit. Proposition~\ref{prop:two}
+and Remark~\ref{rem:trunc} give all of these numerically. Table~\ref{tab:profiles} and Figure~\ref{fig:profile} show
+them; at $s=0$ the standard deviation of $m_s$ between circuits is $0.116$, and the typical spread of the weights within one
+circuit is of the same order. A sample of $400$ marked trees of age $7$ gives mean $0.3507\pm0.0057$ and variance
+$0.0130\pm0.0008$ at $s=0$, against $0.3447$ and $0.0135$ from the equations at the same age.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$s$ & mean of $m_s$ & between circuits & between schedules & within a circuit\\
+\midrule
+$-2$ & $0.1025$ & $0.0030$ & $0.0027$ & $0.0036$\\
+$-1$ & $0.2056$ & $0.0083$ & $0.0075$ & $0.0097$\\
+$0$ & $0.3447$ & $0.0135$ & $0.0121$ & $0.0161$\\
+$1$ & $0.4859$ & $0.0134$ & $0.0118$ & $0.0174$\\
+$2$ & $0.5975$ & $0.0088$ & $0.0077$ & $0.0134$\\
+\bottomrule
+\end{tabular}
+\smallskip
+\caption{Mean and variances of the limiting weight fraction at time $T_n(s)$: the variance of $m_s$ between circuits, its
+part that comes from the gate schedule, and the mean variance of the fraction of a string within one circuit.}
+\label{tab:profiles}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/profile.pdf}
+\caption{Left: $m_s$ for $25$ marked trees of age $7$, with the mean and one standard deviation from the equations.
+Right: the variances of Table~\ref{tab:profiles} as functions of $s$, the variance between circuits at age $7$, and the
+sample variance over $400$ trees.}
+\label{fig:profile}
+\end{figure}
+\FloatBarrier
+
+\section{Open problems}\label{sec:open}
+
+\textbf{1. Fluctuations at finite size.} Is there \leavevmode\phantomsection\label{def:czero}$c_0>0$ such that for smooth $\psi$ the difference
+$n^{c_0}\bigl(\int\psi\,d\mu_n(T_n(s))-\int\psi\circ H_s\,d\nu\bigr)$ converges in law to a nondegenerate limit? The proof
+of Theorem~\ref{thm:limit} bounds the effect of the later gates by $e^{2s}e^{-ar}/a$ in mean square and couples the circuit
+with the tree only up to times of order $\frac1{10}\log n$; neither step describes the law of the error.
+
+\textbf{2. The density at zero.} Is there a constant \leavevmode\phantomsection\label{def:dzero}$\delta_0$ such that almost surely the density of $\nu$ behaves like
+$x^{\delta_0+o(1)}$ as $x\to0$? The positivity argument of Section~\ref{sec:dens} is qualitative: it uses analyticity in the
+gates and gives no rate.
+
+\textbf{3. Smoothness.} What is the almost sure H\"older exponent of the density of $\nu$ on $(0,\infty)$? The decay
+$|u|^{-10/7}$ is an average over circuits, and continuity is obtained only from the convolution of two square integrable
+densities, which gives no modulus of continuity.
+
+\textbf{4. Other gates.} For which laws of the gate that have the second moments of Haar measure does $\nu$ have a density?
+The proofs of Theorem~\ref{thm:limit} use only second moments, and for uniform Clifford gates $\nu$ is a point mass. For
+gates $(U_1\otimes U_2)G_2(U_3\otimes U_4)$ with a fixed two-qubit gate \leavevmode\phantomsection\label{def:Gtwo}$G_2$ and Haar one-qubit gates $U_i$, the rank argument
+of Section~\ref{sec:dens} needs the blocks $L_1,L_2$ to be invertible, which fails for some $G_2$, and the Fourier exponent
+depends on fourth moments.
+
+\textbf{5. Sparse graphs.} When the gates act along the edges of a random regular graph, the early neighbourhood of the
+operator is again a tree. Is the macroscopic weight distribution again given by a random measure determined at bounded
+times? The degree bound makes the splitting rate of an individual depend on the number of its occupied neighbours, so the
+representation by Gamma variables in \eqref{eq:nur} has no direct analogue.
+
+\section*{Acknowledgments}
+The author acknowledges the \href{https://github.com/yspennstate/math-brain-public}{Math Brain}~\cite{MathBrain,MathBrainPaper}
+and \href{https://github.com/yspennstate/brain-framework-public}{Brain Framework}~\cite{BrainFramework} research
+infrastructure used during this study.
+
+\section*{Data and code availability}
+\begin{sloppypar}
+The programs that produce the numbers and the figures, their output, the source files and the compiled paper are at
+\url{https://github.com/yspennstate/random-circuit-operator-weight-law}. The research methodology is documented at
+\url{https://github.com/yspennstate/math-brain-public}, and the Math Brain research atlas is at
+\url{https://yspennstate.github.io/math-brain/}.
+\end{sloppypar}
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon
+Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the
+Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science
+Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG
+Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program
+(credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is
+included in the funding declaration above.
+\clearpage
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on AI proving problems. An OpenAI Codex agent (run with gpt-6.3-astra)
+studied the model and found the results of Theorems~\ref{thm:limit} to~\ref{thm:var} with first proofs, including the
+martingale construction of the limit measure, the variance bound for the later gates, the closed second-moment equations
+and the continuity and positivity of the density. A Claude agent (Anthropic) reviewed parts of these results. A second
+Claude agent (Claude Sonnet 5.6) checked line by line the proofs given here and wrote them in their present form, recomputed the
+constants of Sections~\ref{sec:var} and~\ref{sec:two} in exact rational arithmetic with its own program, ran the other
+numerical computations, produced the figures, searched the literature and prepared the manuscript. The floating-point
+computations serve as illustration, and no proof uses them. No proof assistant was used, and no independent check by a
+person is claimed. A further Claude agent (Claude Sonnet 5.6), distinct from the drafting agent, read the statements and
+proofs as an outside reader, made small editorial changes and added one reference. These four agents worked one after another, each starting
+from the files left by the one before. The averaged limit in discrete time and the Clifford case are taken from
+\cite{ShmaloTransvection}, and the integrals over Haar gates rest on the Weingarten calculus of Collins and \'Sniady
+\cite{CollinsSniady}. To the author's knowledge the random limit measure of a single circuit, its regularity and the
+variance shares are new. The author chose the subject and directed the work. The author takes full
+responsibility for the mathematical claims, citations and any remaining errors.
+\clearpage
+
+\begin{thebibliography}{99}
+\bibitem{Bercu} B.~Bercu, \emph{On the elephant random walk with stops playing hide and seek with the Mittag-Leffler
+distribution}, J. Stat. Phys. \textbf{189} (2022), 12, \doi{10.1007/s10955-022-02980-w}, \arxiv{2203.04196}.
+\bibitem{BlakeLindenThompson} M.~Blake, N.~Linden and A.~P.~Thompson, \emph{Fast scrambling in classically simulable
+quantum circuits}, Phys. Rev. A \textbf{112} (2025), 022406, \doi{10.1103/yx7v-m2zz}, \arxiv{2410.19614}.
+\bibitem{BrownFawzi} W.~Brown and O.~Fawzi, \emph{Scrambling speed of random quantum circuits}, 2012, \arxiv{1210.6644}.
+\bibitem{CollinsSniady} B.~Collins and P.~\'Sniady, \emph{Integration with respect to the Haar measure on unitary,
+orthogonal and symplectic group}, Comm. Math. Phys. \textbf{264} (2006), 773--795, \doi{10.1007/s00220-006-1554-3}.
+\bibitem{NahumVijayHaah} A.~Nahum, S.~Vijay and J.~Haah, \emph{Operator spreading in random unitary circuits}, Phys. Rev. X
+\textbf{8} (2018), 021014, \arxiv{1705.08975}.
+\bibitem{SchusterYao} T.~Schuster and N.~Y.~Yao, \emph{Operator growth in open quantum systems},
+Phys. Rev. Lett. \textbf{131} (2023), 160402, \doi{10.1103/PhysRevLett.131.160402}, \arxiv{2208.12272}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{ShmaloPrecursor} Y.~Shmalo, \emph{Circuit complexity of random all-to-all circuits and of their precursors},
+preprint, 2026, \doi{10.5281/zenodo.25609851}.
+\bibitem{ShmaloTransvection} Y.~Shmalo, \emph{Limit profiles for the random transvection walk and for operator spreading in
+all-to-all circuits}, preprint, 2026, \doi{10.5281/zenodo.25614358}.
+\bibitem{MathBrain} Y.~Shmalo, \emph{Math Brain}, public software repository, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research},
+preprint, 2026, \doi{10.5281/zenodo.24156239}.
+\bibitem{ZhouChen} T.~Zhou and X.~Chen, \emph{Operator dynamics in a Brownian quantum circuit}, Phys. Rev. E \textbf{99}
+(2019), 052212, \arxiv{1805.09307}.
+\end{thebibliography}
+\clearpage
+
+\section*{Table of notation}
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.50\textwidth}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Introduced\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Introduced\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\sigma_0$, $\sigma_1,\sigma_2,\sigma_3$ & identity and the Pauli matrices on one qubit & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:sigma]{p.~\pageref*{def:sigma}}}\\[1pt]
+$n$ & number of qubits & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:n]{p.~\pageref*{def:n}}}\\[1pt]
+$P$, $|P|$ & Pauli string and its weight, the number of nonidentity sites & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:weight]{p.~\pageref*{def:weight}}}\\[1pt]
+$e$ & pair of qubits on which a gate acts & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:e]{p.~\pageref*{def:e}}}\\[1pt]
+$U$ & Haar unitary of $U(4)$ applied by one gate & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:U]{p.~\pageref*{def:U}}}\\[1pt]
+$O(t)$ & evolved operator at time $t$ of the circuit & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:O]{p.~\pageref*{def:O}}}\\[1pt]
+$\mathsf U(t)$ & unitary of the whole circuit up to time $t$ & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:Ucirc]{p.~\pageref*{def:Ucirc}}}\\[1pt]
+$c_P(t)$ & coefficient of the string $P$ in $O(t)$ & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:cP]{p.~\pageref*{def:cP}}}\\[1pt]
+$\tr$ & trace of a matrix & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:cP]{p.~\pageref*{def:cP}}}\\[1pt]
+$\mu_n(t)$ & distribution of the weight fraction under the squared coefficients & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:mu]{p.~\pageref*{def:mu}}}\\[1pt]
+$N(r)$ & number of individuals of the Yule process at age $r$ & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:N]{p.~\pageref*{def:N}}}\\[1pt]
+$\cT$, $\cT_r$ & marked tree (genealogy, split times and gates) and its $\sigma$-field up to age $r$ & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:cT]{p.~\pageref*{def:cT}}}\newline \mbox{\hyperref[def:cTr]{p.~\pageref*{def:cTr}}}\\[1pt]
+$O_r$ & operator carried by the tree at age $r$ & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:Or]{p.~\pageref*{def:Or}}}\\[1pt]
+$\pi_r(k)$ & squared coefficient mass of $O_r$ at weight $k$ & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:pi]{p.~\pageref*{def:pi}}}\\[1pt]
+$a$ & the drift $3/5$ of the weight chain at small weight & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:nur]{p.~\pageref*{def:nur}}}\\[1pt]
+$\nu_r$ & weight measure of the tree at age $r$, smoothed by Gamma laws & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:nur]{p.~\pageref*{def:nur}}}\\[1pt]
+$\mathrm{Law}$ & law of a random variable & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:nur]{p.~\pageref*{def:nur}}}\\[1pt]
+$\Gamma_k$ & variable with the Gamma$(k,1)$ law & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:Gamma]{p.~\pageref*{def:Gamma}}}\\[1pt]
+$H$, $H_s$ & the map $z/(1+4z/3)$ and the function $H_s(x)=H(e^sx)$ & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:H]{p.~\pageref*{def:H}}}\newline \mbox{\hyperref[def:Hs]{p.~\pageref*{def:Hs}}}\\[1pt]
+$s$, $T_n(s)$ & position in the window and the time $(\log n+s)/a$ & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:Tn]{p.~\pageref*{def:Tn}}}\\[1pt]
+$T$ & the fixed time $T_n(s)$ in the proof of the limit theorem & \mbox{\S\ref{sec:limit}} & \mbox{\hyperref[def:Tfix]{p.~\pageref*{def:Tfix}}}\\[1pt]
+$d_{\rm BL}$ & bounded Lipschitz distance & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:dBL]{p.~\pageref*{def:dBL}}}\\[1pt]
+$\psi$ & bounded Lipschitz test function & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:psi]{p.~\pageref*{def:psi}}}\\[1pt]
+$\nu$ & the random limit measure of the weight, rescaled & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:nu]{p.~\pageref*{def:nu}}}\\[1pt]
+$\EE$ & expectation over the clocks and gates & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:EE]{p.~\pageref*{def:EE}}}\\[1pt]
+$b$ & level of the mean weight fraction in the hitting time & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:tb]{p.~\pageref*{def:tb}}}\\[1pt]
+$t_b(n)$ & first time the mean weight fraction reaches $b$ & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:tb]{p.~\pageref*{def:tb}}}\\[1pt]
+$s_b(\nu)$ & window position at which the limit mean fraction equals $b$ & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:sb]{p.~\pageref*{def:sb}}}\\[1pt]
+$\Lambda(t)$ & set of qubits reached by the light cone & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:Lambda]{p.~\pageref*{def:Lambda}}}\\[1pt]
+$W$ & limit of $e^{-r}N(r)$, the amplitude of the light cone & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:W]{p.~\pageref*{def:W}}}\\[1pt]
+$\rho$ & random measure independent of $W$ with $\nu$ its dilation by $W^a$ & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:rho]{p.~\pageref*{def:rho}}}\\[1pt]
+$\Gamma(\cdot)$ & Euler's Gamma function & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:Gfun]{p.~\pageref*{def:Gfun}}}\\[1pt]
+$t^{\rm lc}_\beta(n)$ & first time the light cone covers $\beta n$ qubits & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:tlc]{p.~\pageref*{def:tlc}}}\\[1pt]
+$\hat\nu(u)$ & Fourier transform of $\nu$ at the frequency $u$ & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:hatnu]{p.~\pageref*{def:hatnu}}}\\[1pt]
+$\eta$ & Sobolev exponent of the density & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:etaS]{p.~\pageref*{def:etaS}}}\\[1pt]
+$C$ & constant in the decay of the Fourier transform & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:Cdec]{p.~\pageref*{def:Cdec}}}\\[1pt]
+$Z$ & variable with law $\nu$ given the circuit & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:Z]{p.~\pageref*{def:Z}}}\\[1pt]
+$\Var$ & variance, plain or conditional & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:Var]{p.~\pageref*{def:Var}}}\\[1pt]
+$\cS$ & schedule: genealogy and split times without the gates & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:cS]{p.~\pageref*{def:cS}}}\\[1pt]
+$r_n$ & age $\frac1{10}\log n$ up to which the circuit is a tree & \mbox{\S\ref{sec:tree}} & \mbox{\hyperref[def:rn]{p.~\pageref*{def:rn}}}\\[1pt]
+$\cG_v$ & $\sigma$-field of the clocks and gates up to time $v$ & \mbox{\S\ref{sec:tree}} & \mbox{\hyperref[def:cG]{p.~\pageref*{def:cG}}}\\[1pt]
+$K(t)$ & averaged weight chain & \mbox{\S\ref{sec:tree}} & \mbox{\hyperref[def:K]{p.~\pageref*{def:K}}}\\[1pt]
+$A_Q$, $B_Q$ & blocks of an operator on the two qubits of a gate, indexed by the strings $Q$ elsewhere, and their traceless parts & \mbox{\S\ref{sec:tree}} & \mbox{\hyperref[def:AQ]{p.~\pageref*{def:AQ}}}\\[1pt]
+$\EE_k$ & expectation for the chain started at $k$ & \mbox{\S\ref{sec:tree}} & \mbox{\hyperref[def:Ek]{p.~\pageref*{def:Ek}}}\\[1pt]
+$H_\beta$ & the map $z/(1+\beta z)$ & \mbox{\S\ref{sec:tree}} & \mbox{\hyperref[def:Hbeta]{p.~\pageref*{def:Hbeta}}}\\[1pt]
+$\kappa$, $C_0$, $c_*$, $C'$ & constants in the fluid estimate & \mbox{\S\ref{sec:tree}} & \mbox{\hyperref[def:kappa]{p.~\pageref*{def:kappa}}}\\[1pt]
+$Y(v)$ & rescaled chain $e^{-av}K(v)$ & \mbox{\S\ref{sec:tree}} & \mbox{\hyperref[def:Yfl]{p.~\pageref*{def:Yfl}}}\\[1pt]
+$y$ & solution of the differential equation compared with the rescaled chain & \mbox{\S\ref{sec:tree}} & \mbox{\hyperref[def:yfl]{p.~\pageref*{def:yfl}}}\\[1pt]
+$\mathcal M$ & compensated jump martingale of the rescaled chain & \mbox{\S\ref{sec:tree}} & \mbox{\hyperref[def:Mmart]{p.~\pageref*{def:Mmart}}}\\[1pt]
+$\iota$ & error in the drift of the rescaled chain & \mbox{\S\ref{sec:tree}} & \mbox{\hyperref[def:iota]{p.~\pageref*{def:iota}}}\\[1pt]
+$\tilde K_t$ & pure birth chain of the tree & \mbox{\S\ref{sec:limit}} & \mbox{\hyperref[def:tK]{p.~\pageref*{def:tK}}}\\[1pt]
+$M$, $M_r$ & means of $\nu$ and of $\nu_r$ & \mbox{\S\ref{sec:limit}} & \mbox{\hyperref[def:M]{p.~\pageref*{def:M}}}\newline \mbox{\hyperref[def:Mr]{p.~\pageref*{def:Mr}}}\\[1pt]
+$\phi_v(k)$ & expected test value at time $T$ from weight $k$ at time $v$ & \mbox{\S\ref{sec:limit}} & \mbox{\hyperref[def:phi]{p.~\pageref*{def:phi}}}\\[1pt]
+$X_v$ & martingale of the conditional test value & \mbox{\S\ref{sec:limit}} & \mbox{\hyperref[def:Xv]{p.~\pageref*{def:Xv}}}\\[1pt]
+$\PP$ & probability over the clocks and gates & \mbox{\S\ref{sec:limit}} & \mbox{\hyperref[def:PP]{p.~\pageref*{def:PP}}}\\[1pt]
+$m_e$ & squared mass of the strings that are not the identity on $e$ & \mbox{\S\ref{sec:limit}} & \mbox{\hyperref[def:me]{p.~\pageref*{def:me}}}\\[1pt]
+$S_j$ & age at which the tree has $j$ individuals & \mbox{\S\ref{sec:cone}} & \mbox{\hyperref[def:Sj]{p.~\pageref*{def:Sj}}}\\[1pt]
+$\rho_j$ & weight measure at age $S_j$ with the amplitude removed & \mbox{\S\ref{sec:cone}} & \mbox{\hyperref[def:rhoj]{p.~\pageref*{def:rhoj}}}\\[1pt]
+$m_1$ & mean of $\rho$ & \mbox{\S\ref{sec:cone}} & \mbox{\hyperref[def:mone]{p.~\pageref*{def:mone}}}\\[1pt]
+$D_{\alpha,xy}$, $\alpha$ & Pauli coefficients of a gate applied to the axis $\alpha$ on one qubit & \mbox{\S\ref{sec:var}} & \mbox{\hyperref[def:D]{p.~\pageref*{def:D}}}\\[1pt]
+$\omega$, $\mathsf P_\omega$, $T_\omega$ & permutations of four letters, their action on four qubits, and the traces & \mbox{\S\ref{sec:var}} & \mbox{\hyperref[def:T]{p.~\pageref*{def:T}}}\\[1pt]
+$V_{\omega\omega'}$ & Weingarten Gram matrix of $U(4)$ & \mbox{\S\ref{sec:var}} & \mbox{\hyperref[def:V]{p.~\pageref*{def:V}}}\\[1pt]
+$G_i$ & Gram matrix of the coefficient blocks at the individual $i$ & \mbox{\S\ref{sec:var}} & \mbox{\hyperref[def:G]{p.~\pageref*{def:G}}}\\[1pt]
+$A_x$ & operator blocks next to the Pauli matrices on the qubit of one individual & \mbox{\S\ref{sec:var}} & \mbox{\hyperref[def:Ax]{p.~\pageref*{def:Ax}}}\\[1pt]
+$J$ & increase of the mean weight at a split & \mbox{\S\ref{sec:var}} & \mbox{\hyperref[def:J]{p.~\pageref*{def:J}}}\\[1pt]
+$A$, $\gamma$ & matrix and vector of the second moments of one split & \mbox{\S\ref{sec:var}} & \mbox{\hyperref[def:A]{p.~\pageref*{def:A}}}\newline \mbox{\hyperref[def:gamma]{p.~\pageref*{def:gamma}}}\\[1pt]
+$\Phi(v)$ & expected sums of the two quadratic invariants & \mbox{\S\ref{sec:var}} & \mbox{\hyperref[def:Phi]{p.~\pageref*{def:Phi}}}\\[1pt]
+$\tau_i$ & expected mass at $i$ given the schedule & \mbox{\S\ref{sec:var}} & \mbox{\hyperref[def:taui]{p.~\pageref*{def:taui}}}\\[1pt]
+$b$ & unit vector of $\mathbb R^3$ giving the initial Pauli matrix & \mbox{\S\ref{sec:two}} & \mbox{\hyperref[def:nub]{p.~\pageref*{def:nub}}}\\[1pt]
+$\nu^b$, $\nu_r^b$ & limit and finite age measures for the initial vector $b$ & \mbox{\S\ref{sec:two}} & \mbox{\hyperref[def:nub]{p.~\pageref*{def:nub}}}\\[1pt]
+$C_r$, $\Pi_k$ & coefficient isometry of the tree operator and projection on weight $k$ & \mbox{\S\ref{sec:two}} & \mbox{\hyperref[def:Cr]{p.~\pageref*{def:Cr}}}\\[1pt]
+$F_r(z)$, $F(z)$ & matrix transforms at the Laplace variable $z$ & \mbox{\S\ref{sec:two}} & \mbox{\hyperref[def:Fr]{p.~\pageref*{def:Fr}}}\newline \mbox{\hyperref[def:F]{p.~\pageref*{def:F}}}\\[1pt]
+$R(dx)$ & matrix measure of the weight & \mbox{\S\ref{sec:two}} & \mbox{\hyperref[def:R]{p.~\pageref*{def:R}}}\\[1pt]
+$\tilde F$ & $4\times4$ transform including the identity & \mbox{\S\ref{sec:two}} & \mbox{\hyperref[def:tF]{p.~\pageref*{def:tF}}}\\[1pt]
+$A_x$, $B_\omega$ & second moments of two entries of the transform and their contraction with the traces & \mbox{\S\ref{sec:two}} & \mbox{\hyperref[def:Atwo]{p.~\pageref*{def:Atwo}}}\\[1pt]
+$\theta$ & age of the first split & \mbox{\S\ref{sec:two}} & \mbox{\hyperref[def:theta]{p.~\pageref*{def:theta}}}\\[1pt]
+$q$, $p$ & second moments of two diagonal entries & \mbox{\S\ref{sec:two}} & \mbox{\hyperref[def:qp]{p.~\pageref*{def:qp}}}\\[1pt]
+$f$, $g$ & $(1+z)^{-1}$ and $(1+w)^{-1}$ & \mbox{\S\ref{sec:two}} & \mbox{\hyperref[def:fg]{p.~\pageref*{def:fg}}}\\[1pt]
+$\Psi_1$, $\Psi_2$ & right sides of the closed equations & \mbox{\S\ref{sec:two}} & \mbox{\hyperref[def:Psi]{p.~\pageref*{def:Psi}}}\\[1pt]
+$Q(t)$ & the pair $(q,p)$ along a ray & \mbox{\S\ref{sec:two}} & \mbox{\hyperref[def:Qt]{p.~\pageref*{def:Qt}}}\\[1pt]
+$l$, $h$ & transform averaged over the gates and its second moment & \mbox{\S\ref{sec:two}} & \mbox{\hyperref[def:l]{p.~\pageref*{def:l}}}\newline \mbox{\hyperref[def:h]{p.~\pageref*{def:h}}}\\[1pt]
+$\chi$, $\chi_v$ & trace of the matrix density $R(x)$, and the trace at the node $v$ & \mbox{\S\ref{sec:dens}} & \mbox{\hyperref[def:chi]{p.~\pageref*{def:chi}}}\newline \mbox{\hyperref[def:chiv]{p.~\pageref*{def:chiv}}}\\[1pt]
+$\chi_\delta$ & average of translates of $\chi$ & \mbox{\S\ref{sec:dens}} & \mbox{\hyperref[def:chid]{p.~\pageref*{def:chid}}}\\[1pt]
+$\xi$, $\xi_L$, $\xi_R$, $\xi_\times$ & image of $b$ at the first split and its three parts & \mbox{\S\ref{sec:dens}} & \mbox{\hyperref[def:xi]{p.~\pageref*{def:xi}}}\\[1pt]
+$R^{(1)}*R^{(2)}$ & Kronecker convolution of the matrix densities of the subtrees & \mbox{\S\ref{sec:dens}} & \mbox{\hyperref[def:conv]{p.~\pageref*{def:conv}}}\\[1pt]
+$d(x)$, $d_v$ & density of the part that occupies both subtrees & \mbox{\S\ref{sec:dens}} & \mbox{\hyperref[def:d]{p.~\pageref*{def:d}}}\newline \mbox{\hyperref[def:dv]{p.~\pageref*{def:dv}}}\\[1pt]
+$\varpi_v$, $S_v$ & weight and total age of the node $v$ of the binary tree & \mbox{\S\ref{sec:dens}} & \mbox{\hyperref[def:varpi]{p.~\pageref*{def:varpi}}}\\[1pt]
+$K_2(x)$ & convolution of the two child matrix densities & \mbox{\S\ref{sec:dens}} & \mbox{\hyperref[def:Ktwo]{p.~\pageref*{def:Ktwo}}}\\[1pt]
+$L_1$, $L_2$ & blocks of $D$ on the single strings & \mbox{\S\ref{sec:dens}} & \mbox{\hyperref[def:Lone]{p.~\pageref*{def:Lone}}}\\[1pt]
+$m_s$ & limit mean weight fraction of one circuit & \mbox{\S\ref{sec:profiles}} & \mbox{\hyperref[def:ms]{p.~\pageref*{def:ms}}}\\[1pt]
+$d_s$ & the number $4e^s/3$ & \mbox{\S\ref{sec:profiles}} & \mbox{\hyperref[def:ds]{p.~\pageref*{def:ds}}}\\[1pt]
+$\Cov$ & covariance over the circuits & \mbox{\S\ref{sec:profiles}} & \mbox{\hyperref[def:Cov]{p.~\pageref*{def:Cov}}}\\[1pt]
+$L(z)$ & Laplace transform of $\nu$ & \mbox{\S\ref{sec:profiles}} & \mbox{\hyperref[def:L]{p.~\pageref*{def:L}}}\\[1pt]
+$c_0$ & exponent of the finite size fluctuations asked for & \mbox{\S\ref{sec:open}} & \mbox{\hyperref[def:czero]{p.~\pageref*{def:czero}}}\\[1pt]
+$\delta_0$ & exponent of the density at zero asked for & \mbox{\S\ref{sec:open}} & \mbox{\hyperref[def:dzero]{p.~\pageref*{def:dzero}}}\\[1pt]
+$G_2$ & fixed two-qubit gate between random one-qubit gates & \mbox{\S\ref{sec:open}} & \mbox{\hyperref[def:Gtwo]{p.~\pageref*{def:Gtwo}}}\\[1pt]
+\end{longtable}}
+\end{document}
